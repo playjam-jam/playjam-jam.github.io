@@ -1315,7 +1315,7 @@ body.jam-design #editor #instrument-bank button.phrase-row {
 }
 body.jam-design #editor #instrument-bank button.phrase-row img { width:20px; height:20px; object-fit:contain; }
 body.jam-design #editor #instrument-bank button.phrase-row[aria-pressed=true],
-body.jam-design #editor #instrument-bank button.phrase-row.sounding {
+body.jam-design #editor #instrument-bank button.phrase-row:is(.sounding,.listening) {
   border-color:var(--tone); background:color-mix(in srgb,var(--tone) 14%,#111114);
 }
 @media (max-width: 1040px) {
@@ -1890,6 +1890,9 @@ body.studio.jam-design #editor #instrument-panel #instrument-bank button.phrase-
   }
   body.studio.jam-design #editor .stage-board .wave-panel {
     height:100% !important; min-height:0;
+  }
+  body.studio.jam-design #editor .stage-board .wave-panel #mainSphere {
+    object-position:center bottom;
   }
   body.studio.jam-design #editor .stage-board .stage-readouts { min-height:0; }
   body.studio.jam-design #editor .jam-layout .rhythm-editor {
@@ -2879,16 +2882,17 @@ previewCombination.onclick=()=>{
   else if(selectedSlotSources().length)previewVoices(selectedSlotSources(),previewCombination);
 };
 function updateInstrumentChoices(){
-  for(const [source,button] of instrumentButtons){
-    const on=pendingSlots.includes(source);
-    button.setAttribute("aria-pressed",String(on));
-    button.title=on?"악기 끄기":"악기 켜기 · 미리 듣기";
-  }
   const selected=selectedSlotSources();
   const count=selected.length;
-  document.getElementById("composition-hint").textContent = count===7
-    ? "일곱 자리가 모두 찼어요. 아래에서 악기 하나를 누르면 빠지고 나머지가 앞으로 당겨져요."
-    : "켜진 악기 "+count+"개. 위에서 악기를 고르면 빈 자리에 들어가요.";
+  const full=count===pendingSlots.length;
+  for(const [source,button] of instrumentButtons){
+    const on=selected.includes(source);
+    button.setAttribute("aria-pressed",String(on));
+    button.title=on?"조합에서 빼기":full?"소리 미리듣기":"조합에 추가하고 소리 듣기";
+  }
+  document.getElementById("composition-hint").textContent = full
+    ? "7/7 · 다른 악기를 누르면 소리를 들어볼 수 있어요. 교체하려면 아래에서 기존 악기를 빼 주세요."
+    : count+"/7 · 악기 카드를 누르면 첫 빈 자리에 추가돼요.";
   compositionSlots.setAttribute("aria-label","악기 7개 중 "+count+"개 선택");
   previewCombination.disabled=!count;
   slotButtons.forEach((button,index)=>{
@@ -2969,8 +2973,9 @@ catalog.forEach((voice,source)=>{
       pendingSlots[available]=source;
       previewVoices([source],button);
     }else{
+      previewVoices([source],button);
       document.getElementById("composition-hint").textContent =
-        "최대 7개까지 켤 수 있어요. 아래에서 악기 하나를 눌러 자리를 비워주세요.";
+        `${rowName(voice)} 미리듣기 · 추가하려면 아래에서 기존 악기를 빼 주세요.`;
       return;
     }
     updateInstrumentChoices();
