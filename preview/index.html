@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLAY JAM · 사운드 구체 시안</title>
+<title>PLAY JAM · 합주 그래픽 시안</title>
 <style>
 :root{color-scheme:dark;background:#211d24;color:#fff6e8;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{width:min(100% - 24px,584px);margin:auto;padding:32px 0}h1{margin:0;font-size:clamp(34px,10vw,63px);letter-spacing:-.06em}p{line-height:1.5}.grid{display:grid;grid-template-columns:minmax(72px,1.3fr) repeat(4,minmax(41px,1fr));gap:5px;align-items:center;margin:20px 0}.heading{text-align:center;color:#d9cbd8;font-size:14px}.row-label{font-weight:650}.dot{color:var(--tone);margin-right:.3em}button{border:1px solid #78687a;background:#302936;color:inherit;min-height:46px;border-radius:9px;padding:5px;font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #fff6e8;outline-offset:2px}.cell[aria-pressed="true"]{background:var(--tone);color:#211d24;font-weight:700;border-color:var(--tone)}.cell.current{outline:2px solid #f4e6fa;outline-offset:-4px}.controls{display:flex;gap:8px}.controls button{padding:8px 12px}button:disabled{opacity:.55}#status{min-height:3em;color:#e3d9e4}
  .cell{display:flex;justify-content:center;align-items:center;gap:2px}.hit{width:clamp(5px,1.4vw,8px);aspect-ratio:1;border-radius:50%;background:currentColor}
@@ -1088,8 +1088,251 @@ body.studio #editor .composition-footer #apply-instruments:enabled{background:#e
 body.studio #editor .composition-footer button:disabled{color:#888}
 </style><style>body.studio #editor .composition-footer #preview-combination{min-width:36px;width:36px;padding:0}#composition-count i.sounding{outline:1px solid var(--tone);outline-offset:2px}
 body.studio #editor #instrument-bank button.sounding{box-shadow:inset 0 0 0 1px var(--tone);background:color-mix(in srgb,var(--tone) 13%,#151517)}
-@media(max-width:360px){body.studio #editor .composition-footer button{min-width:0;padding-inline:8px}}</style></head>
-<body class="studio"><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
+@media(max-width:360px){body.studio #editor .composition-footer button{min-width:0;padding-inline:8px}}</style><style id="jam-design-style">
+/* V3 design prototype: layout and controls layered over the published styles. */
+body.studio.jam-design {
+  --ink: #0b0b0d;
+  --paper: #f5f3ee;
+  --quiet: #aaa8ae;
+  --line: #323136;
+  --control-bg: #141416;
+  --ui-type-size: 13px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: Pretendard, "Apple SD Gothic Neo", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body.studio.jam-design main,
+body.studio.jam-design main:has(#editor:not([hidden])) {
+  width: min(100%, 1520px);
+  padding: 0 clamp(24px, 4vw, 64px) 24px;
+  background: transparent;
+}
+body.studio.jam-design main > .jam-brand {
+  padding: 20px 0 16px !important;
+  border-bottom: 1px solid var(--line);
+  background: none !important;
+}
+.jam-design button, .jam-design input, .jam-design summary { font-family: inherit; }
+.jam-design :is(button,summary,input):focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+.jam-design #editor { --panel-gap: clamp(24px,4vw,56px); --score-inset-bottom: 0px; }
+.jam-design.studio #editor .studio-bar {
+  display: block;
+  padding: 12px 0;
+}
+.jam-design.studio #editor .mix-monitor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 280px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.jam-design .mix-caption { gap: 8px; font: 500 11px/1.4 Pretendard,sans-serif; white-space: nowrap; letter-spacing: 0; }
+.jam-design .mix-caption b { font-weight: 500; }
+.jam-design #mix-scope { min-width: 0; height: 16px; }
+.jam-design.studio #editor .jam-layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--panel-gap);
+  row-gap: 24px;
+}
+.jam-design.studio #editor .jam-layout .wave-panel {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: min(67svh, 630px) !important;
+  min-height: 380px;
+  border: 0;
+  border-radius: 0;
+  background: #000 !important;
+}
+.jam-design.studio #editor .wave-panel #live-staff {
+  background-color: #0b0b0d;
+  background-size: calc(100% - 32px) 100%;
+}
+.jam-design.studio #editor .jam-layout .rhythm-editor,
+.jam-design.studio #editor .jam-layout .library {
+  grid-column: 2;
+  padding: 0 !important;
+  align-self: start;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+.jam-design.studio #editor .jam-layout .rhythm-editor { grid-row: 1; }
+.jam-design.studio #editor .jam-layout .library { grid-row: 2; border-top: 1px solid var(--line); padding-top: 16px !important; }
+.jam-design .bank-heading { margin: 0 0 8px; color: var(--quiet); font: 500 13px/1.45 Pretendard,sans-serif; }
+body.jam-design #editor .channel-head { gap: 8px; margin-bottom: 8px; }
+.jam-design .beat-led { flex: 0 0 auto; }
+.jam-design .beat-led i { color: #bebcc2; background: transparent; font-style: normal; }
+.jam-design .beat-led .lit { background: var(--paper); color: var(--ink); }
+.jam-design #editor .tempo-tools #speed { font: 500 13px/1.4 Pretendard,sans-serif; }
+.jam-design #editor input[type=range] { accent-color: var(--paper); }
+body.jam-design #editor :is(#instrument-toggle,#clear,#baseBeat,#animal-toggle,#transport,#finish,.help-toggle) {
+  border-radius: 4px !important;
+  font: 500 13px/1.4 Pretendard,sans-serif;
+}
+body.jam-design #editor #rack #grid { --row-control: 48px; --instrument-column: 108px; }
+body.jam-design #editor #rack #grid button.cell {
+  min-height: 44px;
+  border-radius: 4px;
+}
+body.jam-design #editor #rack #grid .audition {
+  width: 100%; min-height: 44px; padding-inline: 8px; gap: 8px;
+  border-radius: 4px; font: 500 13px/1.4 Pretendard,sans-serif;
+}
+body.jam-design #editor #grid .audition .instrument-icon { width: 18px; height: 18px; object-fit: contain; }
+body.jam-design #editor #grid .voice-name { font: inherit; }
+body.jam-design #editor #grid .cell[aria-pressed=true] { background: color-mix(in srgb,var(--tone) 14%,#101012); }
+body.jam-design #editor #grid .cell[aria-pressed=false] { background: transparent; }
+body.studio.jam-design #editor #bank {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 4px;
+}
+body.jam-design #editor #bank button.phrase-row {
+  border-radius: 4px; border: 1px solid #323136;
+  background: transparent; min-width: 0;
+  font-family: Pretendard,sans-serif;
+  font-weight: 500;
+}
+body.jam-design #editor #bank button.phrase-row[aria-pressed=true] {
+  background: color-mix(in srgb,var(--tone) 13%,var(--ink));
+  border-color: var(--tone);
+}
+body.jam-design #editor .rhythm-tip { font: 400 12px/1.6 Pretendard,sans-serif; color: var(--quiet); }
+body.jam-design.studio #editor footer.dock { background: var(--ink); border-top-color: var(--line); }
+body.jam-design #editor footer.dock #transport { width: 48px; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.jam-design #transport svg { width: 20px; height: 20px; }
+@media (max-width: 900px) {
+  body.studio.jam-design main,
+  body.studio.jam-design main:has(#editor:not([hidden])) {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+  body.studio.jam-design main > .jam-brand { padding: 12px 0 !important; }
+  .jam-design.studio #editor .studio-bar { padding: 8px 0; }
+  .jam-design.studio #editor .mix-monitor { width: 100%; }
+  .jam-design.studio #editor .jam-layout {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: 16px;
+  }
+  .jam-design.studio #editor .jam-layout :is(.wave-panel,.rhythm-editor,.library) { grid-column: 1; order: initial; }
+  .jam-design.studio #editor .jam-layout .wave-panel {
+    grid-row: 1;
+    height: clamp(220px, 31svh, 320px) !important;
+    min-height: 0;
+  }
+  .jam-design.studio #editor .jam-layout .rhythm-editor { grid-row: 2; }
+  .jam-design.studio #editor .jam-layout .library { grid-row: 3; }
+  body.jam-design #editor #rack #grid { --instrument-column: 88px; }
+  body.jam-design #editor #rack #grid .audition { gap: 4px; padding-inline: 4px; font-size: 12px; }
+  body.studio.jam-design #editor #bank { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body.jam-design #editor #bank button.phrase-row { height: 44px; min-height: 44px; max-height: none; }
+  body.jam-design #editor button#instrument-toggle { min-height: 44px; padding-inline: 8px; }
+  .jam-design #editor .channel-head .tempo-tools { order: 0; flex-basis: 110px; min-width: 110px; }
+  .jam-design #editor .channel-head .beat-led { order: 0; }
+  .jam-design #editor .beat-led i { width: 12px; }
+}
+body.jam-design.studio #editor footer.dock #transport {
+  height: 48px;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+body.jam-design #editor #transport svg { width: 20px; height: 20px; }
+body.jam-design #editor #rack #grid .audition .instrument-icon { filter: none; }
+</style><!-- Lucide vectors via Iconify.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>
+.jam-design.studio #editor .stage-board {
+  grid-column:1; grid-row:1/span 2; min-width:0;
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(120px,11vw,164px);
+  gap:12px; align-items:stretch;
+}
+.jam-design.studio #editor .stage-board .wave-panel { grid-column:auto; grid-row:auto; }
+.jam-design .stage-readouts { display:grid; grid-template-rows:1fr 1fr; gap:12px; min-width:0; }
+.jam-design .stage-readouts figure {
+  margin:0; min-width:0; min-height:0; position:relative;
+  padding:12px; background:#0e0e11; border:1px solid #29282c;
+  display:flex; flex-direction:column; gap:8px;
+}
+.jam-design .stage-readouts figcaption { font:500 12px/1.4 Pretendard,sans-serif; color:#bab8c0; }
+.jam-design .stage-readouts canvas { position:absolute; inset:40px 8px 8px; width:calc(100% - 16px); height:calc(100% - 48px); }
+body.jam-design #editor #rack #grid .audition { color:var(--tone); }
+body.jam-design #editor #rack #grid .voice-name { color:#f5f3ee; }
+body.jam-design #editor #instrument-bank button.phrase-row {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:5px; min-height:58px; height:auto; max-height:none; padding:6px 3px;
+  font:500 11px/1.25 Pretendard,sans-serif; color:#f5f3ee;
+  border:1px solid #39383d; background:#141416; white-space:normal; overflow-wrap:anywhere;
+}
+body.jam-design #editor #instrument-bank button.phrase-row img { width:20px; height:20px; object-fit:contain; }
+body.jam-design #editor #instrument-bank button.phrase-row[aria-pressed=true],
+body.jam-design #editor #instrument-bank button.phrase-row.sounding {
+  border-color:var(--tone); background:color-mix(in srgb,var(--tone) 14%,#111114);
+}
+@media (max-width:900px) {
+  .jam-design.studio #editor .stage-board {
+    grid-column:1; grid-row:1; grid-template-columns:minmax(0,1fr) 90px; gap:6px;
+  }
+  .jam-design .stage-readouts { gap:6px; }
+  .jam-design .stage-readouts figure { padding:6px; }
+  .jam-design .stage-readouts canvas { inset:24px 4px 4px; width:calc(100% - 8px); height:calc(100% - 28px); }
+  .jam-design .stage-readouts figcaption { font-size:11px; }
+  body.jam-design #editor #instrument-panel #instrument-bank { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-height:670px) {
+  .jam-design.studio #editor .stage-board .wave-panel { position:relative; }
+}
+</style></head>
+<body class="studio jam-design"><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="brand-black" color-interpolation-filters="sRGB">
   <feColorMatrix values="1.15909 0 0 0 -.15909  0 0 0 0 0  .63636 0 0 0 -.08735  0 0 0 1 0"/>
@@ -1125,7 +1368,7 @@ launchButton.onclick=async()=>{
 
 </div><div class="jam-layout">
   <div id="metre"><span id="position">— / 4박</span></div>
-<div class="wave-panel"><div class="stage-title">Live stage</div>
+<div class="stage-board"><div class="wave-panel"><div class="stage-title">Live stage</div>
     <svg id="bass-glow" viewBox="0 0 320 320" role="img" aria-label="소리에 반응하는 그래픽">
       <defs>
         <radialGradient id="orb-aura-ink">
@@ -1143,6 +1386,11 @@ launchButton.onclick=async()=>{
     </svg>
     <div id="live-staff" role="group" aria-label="네 박 악보 · 입력할 박 선택"></div><canvas class="sound-surface" width="640" height="640" aria-hidden="true"></canvas>
   </div>
+    <aside class="stage-readouts" aria-label="연주 그래픽">
+      <figure><figcaption>주파수</figcaption><canvas id="jam-spectrum" width="224" height="256" aria-hidden="true"></canvas></figure>
+      <figure><figcaption>악기별 타격</figcaption><canvas id="jam-attacks" width="224" height="256" aria-hidden="true"></canvas></figure>
+    </aside>
+  </div>
   <div class="rhythm-editor" role="region" aria-label="리듬 편집"><div class="channel-head"><button class="bank-open" type="button" id="instrument-toggle" aria-haspopup="dialog" aria-controls="instrument-panel">악기 조합</button><div class="tempo-tools"><label><output id="speed">140 BPM</output><input id="tempo" aria-label="템포 BPM" type="range" value="140" min="60" max="200"></label></div><div class="beat-led" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
 <div id="jump"><button id="baseBeat" role="switch" aria-checked="true" aria-label="기본 비트">기본 비트 <span class="switch-track" aria-hidden="true"></span><span class="switch-state" aria-hidden="true">ON</span></button><div id="animals"><button id="animal-toggle" type="button" aria-expanded="false" aria-controls="animal-options" aria-label="캐릭터 선택 · 토끼"></button><div id="animal-options" role="group" aria-label="캐릭터 선택" hidden></div></div><button id="clear" disabled>전체 초기화</button><details class="jam-help"><summary><span aria-hidden="true">?</span>도움말</summary><div class="help-body"><dl>
 <dt>음 넣기</dt><dd>빈 칸 누르기</dd>
@@ -1157,12 +1405,12 @@ launchButton.onclick=async()=>{
 </div>
 <p class="rhythm-tip">한 칸 최대 4타 · 다섯 번째는 비우기</p>
   </div>
-<section class="library" aria-label="루프 · 멜로디"><div id="bank" role="group" aria-label="루프"></div></section></div>
+<section class="library" aria-labelledby="bank-heading"><h2 class="bank-heading" id="bank-heading">루프 · 멜로디</h2><div id="bank" role="group" aria-label="루프"></div></section></div>
 <dialog id="instrument-panel" class="instrument-library" aria-labelledby="instrument-toggle"><div id="instrument-bank" role="group" aria-labelledby="instrument-toggle"></div><form method="dialog" class="composition-footer"><span id="composition-count" role="img"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><button type="button" id="preview-combination" aria-label="조합 미리 듣기" aria-pressed="false"><span aria-hidden="true">▶</span></button><button type="button" id="apply-instruments" disabled>조합 적용</button><button aria-label="악기 선택창 닫기">닫기</button></form></dialog>
 <dialog id="beat-detail" aria-labelledby="beat-detail-title"><form method="dialog"><header><strong id="beat-detail-title"></strong><button aria-label="닫기">×</button></header><ul></ul></form></dialog>
 
 <footer class="dock" aria-label="연주 제어">
-  <div class="controls"><button id="transport" aria-label="재생" title="재생"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button id="finish" class="finish-button" disabled>다운로드 · 공유</button></div>
+  <div class="controls"><button id="transport" aria-label="재생" title="재생"><svg class="play-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg class="pause-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></svg></button><button id="finish" class="finish-button" disabled>다운로드 · 공유</button></div>
 </footer>
 <p id="status" class="sr-only" role="status"></p>
 </section>
@@ -1632,9 +1880,6 @@ for (const heading of ["", ...Array.from({length:beatCount},(_,i)=>(i+1)+"박")]
   headings.push(label);
 }
 const baseBand=[0,1,2];
-const colorOrder = [0, 1, 2, 3, 4, 5, melodicStart, melodicStart+1, melodicStart+2, melodicStart+3];
-const slotColors = ["#FF365F","#42C8FF","#30EB73","#FF8A29","#FFE02B","#AE78FF",
-                    "#6279FF","#28E8D1","#FF80AA","#ED60F7"];
 const rowColors = new Map();
 function rowColor(index) { return rowColors.get(index) ?? instruments[index].color; }
 const visibleRows = new Set();
@@ -1812,16 +2057,28 @@ async function previewVoices(sources,button){
     if(request===auditionId){stopAudition();status.textContent="악기를 다시 눌러 소리를 들어보세요.";}
   }
 }
+const rowPictograms = {"drum": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><path d=\"m2 2l8 8m12-8l-8 8\"/><ellipse cx=\"12\" cy=\"9\" rx=\"10\" ry=\"5\"/><path d=\"M7 13.4v7.9m5-7.3v8m5-8.6v7.9M2 9v8a10 5 0 0 0 20 0V9\"/></g></svg>", "keyboard-music": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"M6 8h4m4 0h.01M18 8h.01M2 12h20M6 12v4m4-4v4m4-4v4m4-4v4\"/></g></svg>", "guitar-electric": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"m12.172 11.828l4.242-4.242m0 0A2 2 0 0 0 17 6.172V5a2 2 0 0 1 1.177-1.823L20.59 2.09a1 1 0 0 1 1.32 1.32l-1.088 2.412A2 2 0 0 1 19 7h-1a2 2 0 0 0-1.586.586M6 16l2 2m.23-8.15a3 3 0 0 1 1.28-1.454a1 1 0 0 1 1.496.815a4 4 0 0 0 3.783 3.783a1 1 0 0 1 .815 1.496a3 3 0 0 1-1.454 1.28l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4a6 6 0 0 1-6-6a4 4 0 0 1 4-4a2 2 0 0 0 1.85-1.23z\"/></svg>", "guitar": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"m11.9 12.1l4.514-4.514M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4zM6 16l2 2m.23-8.15A3 3 0 0 1 11 8a5 5 0 0 1 5 5a3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4a6 6 0 0 1-6-6a4 4 0 0 1 4-4a2 2 0 0 0 1.85-1.23z\"/></svg>", "disc-3": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\"/></g></svg>", "zap": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/></svg>", "circle-dot": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>", "audio-waveform": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\"/></svg>", "waves": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1\"/></svg>", "circle-dashed": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M10.1 2.182a10 10 0 0 1 3.8 0m0 19.636a10 10 0 0 1-3.8 0m7.509-18.097a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0-3.8m18.097 7.509a10 10 0 0 1-2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7-2.69m-.03 16.578a10 10 0 0 1-2.69-2.7\"/></svg>", "circle-ellipsis": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01M12 12h.01M7 12h.01\"/></g></svg>", "message-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719\"/></svg>", "volume-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6\"/></svg>", "mic-vocal": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><path d=\"m11 7.601l-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\"/><path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5\"/><circle cx=\"16\" cy=\"7\" r=\"5\"/></g></svg>", "volume-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728\"/></svg>", "disc": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></g></svg>", "drumstick": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><path d=\"M15.4 15.63a7.875 6 135 1 1 6.23-6.23a4.5 3.43 135 0 0-6.23 6.23\"/><path d=\"m8.29 12.71l-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59\"/></g></svg>", "audio-lines": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M2 10v3m4-7v11m4-14v18m4-13v7m4-10v13m4-8v3\"/></svg>", "album": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><path d=\"M11 3v8l3-3l3 3V3\"/></g></svg>", "music-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/></g></svg>", "speech": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.8 5.8 0 0 1 .029 2.758L2 20m17.8-2.2a7.5 7.5 0 0 0 .003-10.603M17 15a3.5 3.5 0 0 0-.025-4.975\"/></svg>"};
+const voiceIdentities = {"Drums": ["drum", "#FF526D"], "Keys": ["keyboard-music", "#45CCFF"], "Bass": ["guitar-electric", "#47E282"], "Acoustic Guitar": ["guitar", "#FF9B4D"], "Clean Guitar": ["disc-3", "#FFE061"], "Drive Guitar": ["zap", "#C58CFF"], "Vocal Kick": ["circle-dot", "#FA75B0"], "Vocal Snare": ["audio-waveform", "#75A1FF"], "Ch": ["waves", "#67E5D6"], "Ts": ["circle-dashed", "#F5D49D"], "Tongue Click": ["circle-ellipsis", "#8EDF60"], "Tok": ["message-circle", "#FF8E87"], "Vocal Bass": ["volume-1", "#B9A7FA"], "Vocal Chorus": ["mic-vocal", "#F879E5"], "Doop": ["volume-2", "#61E9FB"], "Vocal Scratch": ["disc", "#F99BC1"], "Hi-Hat": ["drumstick", "#C8EB8A"], "Chord": ["audio-lines", "#A6ACFF"], "Bell": ["album", "#FFF2AF"], "Pluck": ["music-2", "#EDB27F"], "Organ": ["speech", "#B1E2B6"]};
+function sourceColor(voice) {
+  return voice.phrase ? voice.color : voiceIdentities[voice.label]?.[1] ?? voice.color;
+}
+function voicePictogram(voice) {
+  const identity = voiceIdentities[voice.label];
+  if (!identity) return null;
+  const [icon, color] = identity;
+  const image = document.createElement("img");
+  image.className = "instrument-icon";
+  image.src = "data:image/svg+xml," + encodeURIComponent(rowPictograms[icon].replaceAll("currentColor", color));
+  image.alt = "";
+  return image;
+}
 function addRow(index) {
   if (buttons[index]) return;
   const voice = instruments[index];
   visibleRows.add(index);
   const label = document.createElement("span");
   label.className = "row-label";
-  const image = document.createElement("img");
-  image.className = "instrument-icon";
-  image.src = noteAssets[index];
-  image.alt = "";
+  const image = voicePictogram(voice) ?? document.createElement("img");
   label.append(image);
   label.style.setProperty("--tone",rowColor(index));
   label.addEventListener("click", () => selectRow(index));
@@ -1876,9 +2133,8 @@ function resetVisibleRows(indices) {
   rowColors.clear();
   const order = indices.filter(i=>!instruments[i].phrase);
   order.forEach((index,slot)=>{
-    const voice=instruments[index], source=catalog.indexOf(voice);
-    const base=colorOrder.indexOf(source);
-    const color=base<0?voice.color:slotColors[base];
+    const voice = instruments[index];
+    const color = sourceColor(voice);
     rowColors.set(index,color);
     noteAssets[index]=voiceNote(index,color);
   });
@@ -1967,8 +2223,10 @@ catalog.forEach((voice,source)=>{
   const button=document.createElement("button");
   button.type="button";
   button.className="phrase-row";
-  button.textContent=rowName(voice);
-  button.style.setProperty("--tone",slotColors[colorOrder.indexOf(source)] ?? voice.color);
+  const glyph = voicePictogram(voice);
+  if (glyph) button.append(glyph);
+  button.append(document.createTextNode(rowName(voice)));
+  button.style.setProperty("--tone",sourceColor(voice));
   button.onclick=()=>{
     previewVoices([source],button);
     if(pendingInstruments.has(source))pendingInstruments.delete(source);
@@ -2908,6 +3166,83 @@ function drawPaperFlight(g,span,t){
   g.strokeStyle="#34343a";g.lineWidth=2;g.beginPath();
   g.moveTo(-12,1);g.lineTo(22,0);g.stroke();g.restore();
 }
+// The spectrum reads the audio analyser. The lower panel reads the same note
+// attacks used by the stage, so the display preserves each instrument's color.
+const stagePanels = ["jam-spectrum", "jam-attacks"].map(id => {
+  const canvas = document.getElementById(id);
+  return {canvas, pen: canvas.getContext("2d")};
+});
+let stagePanelFrame = -Infinity;
+let stageFrequencies;
+function drawStagePanels(now, levels, phase, animate) {
+  if (now - stagePanelFrame < 32) return;
+  stagePanelFrame = now;
+  const [frequency, attacks] = stagePanels;
+  const active = spectrum && wantPlayback && animate;
+  if (active) {
+    if (stageFrequencies?.length !== spectrum.frequencyBinCount) {
+      stageFrequencies = new Uint8Array(spectrum.frequencyBinCount);
+    }
+    spectrum.getByteFrequencyData(stageFrequencies);
+  }
+  for (const {canvas, pen} of stagePanels) {
+    const w = canvas.width, h = canvas.height;
+    pen.clearRect(0, 0, w, h);
+    pen.globalAlpha = 1;
+    pen.fillStyle = "#28282e";
+    for (let step = 1; step <= 4; step++) pen.fillRect(0, h * step / 5, w, 1);
+  }
+  const color = [...levels.keys()].map(rowColor);
+  const {canvas: fc, pen: fp} = frequency;
+  const bands = 21;
+  for (let band = 0; band < bands; band++) {
+    const start = Math.floor(2 ** (band * .37));
+    const end = Math.max(start + 1, Math.floor(2 ** ((band + 1) * .37)));
+    let peak = 0;
+    if (active) for (let bin = start; bin < Math.min(end, stageFrequencies.length); bin++) {
+      peak = Math.max(peak, stageFrequencies[bin]);
+    }
+    const height = 2 + Math.min(1, Math.pow(peak / 190, .72)) * (fc.height - 12);
+    const pitch = fc.width / bands;
+    const tone = color[Math.floor(band * color.length / bands)] || "#e6e4ff";
+    const gradient = fp.createLinearGradient(0, fc.height, 0, fc.height - height);
+    gradient.addColorStop(0, tone + "26");
+    gradient.addColorStop(1, tone);
+    fp.fillStyle = peak > 12 ? gradient : "#3a3940";
+    fp.globalAlpha = peak > 12 ? .62 + peak / 680 : 1;
+    fp.fillRect(band * pitch, fc.height - height, pitch - 2, height);
+  }
+  const {canvas: ac, pen: ap} = attacks;
+  const lanes = [...visibleRows].filter(row => !instruments[row].phrase || hits[row].some(Boolean));
+  const laneHeight = ac.height / Math.max(1, lanes.length);
+  for (const [lane, row] of lanes.entries()) {
+    const y = laneHeight * (lane + .5);
+    ap.strokeStyle = rowColor(row);
+    ap.globalAlpha = .33;
+    ap.lineWidth = 1.5;
+    ap.beginPath();
+    ap.moveTo(0, y);
+    ap.lineTo(ac.width, y);
+    ap.stroke();
+    if (!animate) continue;
+    for (const age of levels.get(row) ?? []) {
+      const x = ac.width * (1 - age / 1.6);
+      const amplitude = Math.min(37, laneHeight * .46) * Math.exp(-age * 1.12);
+      ap.globalAlpha = .9 * Math.exp(-age);
+      ap.lineWidth = 1.5 + 2 * Math.exp(-age * 2);
+      ap.beginPath();
+      ap.moveTo(Math.max(0, x - 18), y);
+      ap.lineTo(x, y - amplitude);
+      ap.lineTo(x + 9, y + amplitude * .63);
+      ap.lineTo(x + 21, y);
+      ap.stroke();
+    }
+  }
+  ap.globalAlpha = .38;
+  ap.fillStyle = "#eee";
+  ap.fillRect((phase / 4) * ac.width, 0, 1, ac.height);
+}
+
 function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
   const g=light.getContext("2d"),icons=new Map();
   for(const i of (main ? activeRows : rows)){const img=new Image();img.src=noteAssets[i];icons.set(i,img)}
@@ -3188,6 +3523,7 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
       }
       if(main)for(const cue of wavePanel.inputBlooms||[])excite(cue.row,(ms-cue.time)/1000);
     }
+    if (main) drawStagePanels(ms, levels, p, moving);
     const rabbitTime=freeze?peak*60/Number(tempo.value):running?context.currentTime-rabbitStart:rabbitRest;
     paintBars(sideRoom,Array.from(levels,([row,ages])=>({row,ages,color:rowColor(row)})),moving?rabbitTime*Number(tempo.value)/60:0);
     glow(300,400,238,"#202e66",.22);
@@ -3196,6 +3532,17 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
       const h=y*cos(b)-z*sin(b),d=y*sin(b)+z*cos(b);
       return [x*cos(a)-h*sin(a),x*sin(a)+h*cos(a),d];
     }
+    // The live stage reads the existing playback and input envelopes.
+    // Each instrument articulates a different deformation of the same point cloud.
+    const stageVoices = main && moving ? Array.from(levels, ([row, ages]) => {
+      const voice = instruments[row];
+      const family = voice.label === "Drums" ? 0 : voice.label === "Bass" ? 1
+        : voice.melody || voice.label === "Keys" ? 2 : 3;
+      const energy = Math.max(...ages.map(age =>
+        Math.min(1, age / .024) * exp(-(family === 0 ? 7 : 4.2) * age)));
+      return { family, energy, color: rowColor(row), phase: catalog.indexOf(voice) * .89 };
+    }).filter(voice => voice.energy > .025) : [];
+    const bounded = offset => Math.max(-92, Math.min(92, offset));
     for(const [a,b,c] of cloud){
       const [x,y,z]=orbit(a,b,c,t,-t);
       let ripple=0,col=y<0?"#a4dbff":"#ada1ff";
@@ -3207,7 +3554,33 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
       const r=193+19*sin(6*a+2*t)*cos(5*b-t)+14*sin(7*c+t)+19*Math.tanh(ripple);
       const size=1.55+.7*z+Math.min(2,Math.abs(ripple));
       g.fillStyle=col;g.globalAlpha=Math.min(1,.44+.32*z+.35*Math.abs(ripple));
-      g.fillRect(300+x*r,400+y*r,size,size);
+      let dx = 0, dy = 0, strongest = .26;
+      for (const {family, energy, color, phase} of stageVoices) {
+        let accent;
+        if (family === 0) {
+          accent = energy * Math.abs(sin(y * 9 + phase));
+          dx += x * 56 * accent;
+          dy -= y * 38 * energy;
+        } else if (family === 1) {
+          accent = energy * (.5 + .5 * cos(x * 6 + phase));
+          dy += 58 * accent * sin(y * 4 - phase);
+        } else if (family === 2) {
+          const arc = sin(3 * x + 3 * z + phase);
+          accent = energy * Math.abs(arc);
+          dx += y * 58 * arc * energy;
+          dy -= x * 46 * arc * energy;
+        } else {
+          const fan = sin(5 * y + 3 * z + phase);
+          accent = energy * Math.abs(fan) * .8;
+          dx += 61 * fan * energy;
+          dy -= 28 * x * fan * energy;
+        }
+        if (accent > strongest) {
+          strongest = accent;
+          g.fillStyle = color;
+        }
+      }
+      g.fillRect(300+x*r+bounded(dx),400+y*r+bounded(dy),size,size);
     }
     // Input, transport and export share the same particle shapes and beat envelope.
     for(let k=0;k<22;k++){
