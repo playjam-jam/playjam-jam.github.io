@@ -2269,6 +2269,8 @@ melodies.forEach((bars,index)=>{
 });
 const catalog = instruments.slice();
 const grooveSlots=[0,.29,.51,.79];
+const previewOptions=new URLSearchParams(location.search);
+const twoBarPreview=previewOptions.get("groove")==="two-bar";
 const loopSounds={
   B:["bb-kick",.48,.18], P:["bb-snare",.48,.15], T:["bb-hat",.31,.065],
   K:["bb-click",.43,.08], W:["bb-5",.45,.19],
@@ -3669,9 +3671,18 @@ function schedule() {
       beatBus.gain.setTargetAtTime(layered?.59:1,nextBeat,.035);
       if(beat===0 || beat===2)sampleHit("bb-kick",nextBeat,beat===0?.40:.30,.18,undefined,beatBus);
       else sampleHit("bb-snare",nextBeat+beatLength*.022,beat===1?.30:.36,.16,undefined,beatBus);
-      sampleHit("bb-hat",nextBeat+beatLength*.53,beat%2?.18:.11,.064,undefined,beatBus,false);
-      if(beat===2 && Math.floor(scheduledBeatNumber/beatCount)%2===1)
-        sampleHit("bb-kick",nextBeat+beatLength*.79,.17,.14,undefined,beatBus);
+      const secondBar=Math.floor(scheduledBeatNumber/beatCount)%2===1;
+      if(!twoBarPreview || beat%2===0){
+        const offset=twoBarPreview?.56:.53;
+        const gain=twoBarPreview?.14:beat%2?.18:.11;
+        sampleHit("bb-hat",nextBeat+beatLength*offset,gain,.064,undefined,beatBus,false);
+      }
+      if(secondBar){
+        if(!twoBarPreview && beat===2)
+          sampleHit("bb-kick",nextBeat+beatLength*.79,.17,.14,undefined,beatBus);
+        if(twoBarPreview && beat===3)
+          sampleHit("bb-rim",nextBeat+beatLength*.78,.20,.09,undefined,beatBus);
+      }
     }
     if(beat===0){
       const selected=instruments.findIndex((v,i)=>v.melody && hits[i].some(Boolean));
@@ -5358,6 +5369,12 @@ document.querySelector("#save-card").addEventListener("click", saveCard);
 document.querySelector("#share-card").addEventListener("click", shareCard);
 document.querySelector("#edit-card").addEventListener("click", showEditor);
 window.addEventListener("hashchange", openHash);
+if(previewOptions.get("sample")==="groove" && !location.hash){
+  const bass=band().find(row=>instruments[row].label==="Bass");
+  const pluck=band().find(row=>instruments[row].label==="Pluck");
+  hits[bass][0]=1;
+  hits[pluck][3]=1;
+}
 render();openHash();
 </script><details hidden id="art-sources" style="max-width:48em;margin:10px auto;font-size:11px;color:#aaa"><summary>그림 출처</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Horse silhouette: gallop adapted from the previously modeled Horse.glb animation.
 Kirby motion study: sprite poses adapted from the user-supplied reference.
