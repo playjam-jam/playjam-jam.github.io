@@ -1817,7 +1817,7 @@ body.studio.jam-design #editor #instrument-panel .composition-limit {
   color:#bdbac4; font:500 12px/1.4 Pretendard,sans-serif; white-space:nowrap;
 }
 body.studio.jam-design #editor #instrument-panel .composition-actions {
-  display:flex; justify-content:flex-end; gap:6px;
+  display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px;
 }
 body.studio.jam-design #editor #instrument-panel .composition-slots,
 body.studio.jam-design #editor #instrument-panel .composition-actions {
@@ -1825,7 +1825,7 @@ body.studio.jam-design #editor #instrument-panel .composition-actions {
 }
 </style><style>
 body.studio.jam-design #editor #instrument-panel .composition-slots {
-  display:grid; grid-template-columns:minmax(0,1fr); justify-items:start; gap:4px;
+  display:grid; grid-template-columns:minmax(0,1fr); justify-items:start; gap:4px; margin-bottom:10px;
 }
 body.studio.jam-design #editor #instrument-panel #composition-count {
   display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
@@ -1840,6 +1840,9 @@ body.studio.jam-design #editor #instrument-panel button.composition-slot {
 body.studio.jam-design #editor #instrument-panel .composition-slot.filled {
   border-style:solid; border-color:color-mix(in srgb,var(--tone) 60%,#28272e);
   background:color-mix(in srgb,var(--tone) 12%,#101012);
+}
+body.studio.jam-design #editor #instrument-panel .composition-slot[aria-pressed=true] {
+  outline:2px solid #f5f3ee; outline-offset:1px;
 }
 body.studio.jam-design #editor #instrument-panel .composition-slot.sounding {
   outline:1px solid var(--tone); outline-offset:1px;
@@ -2041,7 +2044,7 @@ entryTimer = setTimeout(dismissEntry, reducedEntryMotion.matches ? 600 : Math.ma
 <div id="jump"><button id="baseBeat" role="switch" aria-checked="true" aria-label="기본 비트">기본 비트 <span class="switch-track" aria-hidden="true"></span><span class="switch-state" aria-hidden="true">ON</span></button><div id="animals"><button id="animal-toggle" type="button" aria-expanded="false" aria-controls="animal-options" aria-label="캐릭터 선택 · 토끼"><span class="animal-toggle-icon" aria-hidden="true"></span><span>캐릭터</span></button><div id="animal-options" role="group" aria-label="캐릭터 선택" hidden></div></div><button id="clear" disabled>전체 초기화</button><details class="jam-help"><summary><span aria-hidden="true">?</span>도움말</summary><div class="help-body"><dl>
 <dt>음 넣기</dt><dd>빈 칸 누르기</dd>
 <dt>같은 칸 누르기</dt><dd>한 박에 최대 4타. 다섯 번째로 누르면 그 칸이 비워져요.</dd>
-<dt>악기 교체</dt><dd>악기 목록 위의 악기 조합 편집을 열어요. 7개를 채웠다면 기존 악기를 먼저 해제해요.</dd>
+<dt>악기 교체</dt><dd>악기 조합 편집에서 바꿀 자리를 고르고 다른 악기 카드를 눌러요. 소리를 비교한 다음 조합 적용을 누르세요.</dd>
 <dt>악기 삭제</dt><dd>악기 조합에서 선택 해제 후 적용</dd>
 <dt>루프 켜고 끄기</dt><dd>루프 이름 누르기</dd>
 <dt class="keyboard-only">키보드 연주</dt><dd class="keyboard-only">A S D F로 1~4박 입력<br>↑ ↓로 악기 이동<br>스페이스바로 재생·일시정지</dd>
@@ -2059,7 +2062,7 @@ entryTimer = setTimeout(dismissEntry, reducedEntryMotion.matches ? 600 : Math.ma
 
   </div>
 </div>
-<dialog id="instrument-panel" class="instrument-library" aria-labelledby="instrument-toggle" aria-describedby="composition-hint"><p id="composition-hint" role="status"></p><div id="instrument-bank" role="group" aria-labelledby="instrument-toggle"></div><form method="dialog" class="composition-footer"><div class="composition-slots"><div id="composition-count" role="group" aria-label="선택한 악기 일곱 자리"></div><span class="composition-limit">최대 7개</span></div><div class="composition-actions"><button type="button" id="preview-combination" aria-label="조합 미리 듣기" aria-pressed="false"><span aria-hidden="true">▶</span></button><button type="button" id="apply-instruments" disabled>조합 적용</button><button aria-label="악기 선택창 닫기">닫기</button></div></form></dialog>
+<dialog id="instrument-panel" class="instrument-library" aria-labelledby="instrument-toggle" aria-describedby="composition-hint"><p id="composition-hint" role="status"></p><div class="composition-slots"><div id="composition-count" role="group" aria-label="선택한 악기 일곱 자리"></div><span class="composition-limit">최대 7개</span></div><div id="instrument-bank" role="group" aria-labelledby="instrument-toggle"></div><form method="dialog" class="composition-footer"><div class="composition-actions"><button type="button" id="remove-instrument" hidden>선택 악기 빼기</button><button type="button" id="preview-combination" aria-label="조합 미리 듣기" aria-pressed="false"><span aria-hidden="true">▶</span></button><button type="button" id="apply-instruments" disabled>조합 적용</button><button aria-label="악기 선택창 닫기">닫기</button></div></form></dialog>
 <dialog id="beat-detail" aria-labelledby="beat-detail-title"><form method="dialog"><header><strong id="beat-detail-title"></strong><button aria-label="닫기">×</button></header><ul></ul></form></dialog>
 
 <footer class="dock" aria-label="연주 제어">
@@ -2704,7 +2707,7 @@ function stopAudition(){
   }
   auditionBus=null;auditionButton=null;
 }
-async function previewVoices(sources,button){
+async function previewVoices(sources,button,rhythmRow=null){
   stopAudition();
   const request=auditionId;
   const sequence=button===previewCombination;
@@ -2727,8 +2730,21 @@ async function previewVoices(sources,button){
     sources.forEach((source,i)=>{
       const voice=catalog[source],time=start+i*interval;
       const duration=Math.min(voice.length,sequence?interval*.75:.55);
-      sampleHit(voice.sample,time,voice.gain,duration,voice.pitches?.[0],bus,false);
-      end=time+duration+.12;
+      if(rhythmRow!==null && hits[rhythmRow].some(Boolean)){
+        hits[rhythmRow].forEach((count,beat)=>{
+          const strikes=count>=5?1:count;
+          for(let strike=0;strike<strikes;strike++){
+            const offset=tapPatterns.get(rhythmRow+":"+beat)?.[strike]??strike/strikes;
+            const onset=time+(beat+offset)*interval;
+            const length=count>=5?interval*(1+(count-5)/8):Math.min(duration,interval/strikes*.9);
+            sampleHit(voice.sample,onset,voice.gain*(strike?.72:1),length,voice.pitches?.[0],bus,false);
+            end=Math.max(end,onset+length+.12);
+          }
+        });
+      }else{
+        sampleHit(voice.sample,time,voice.gain,duration,voice.pitches?.[0],bus,false);
+        end=time+duration+.12;
+      }
       if(sequence)setTimeout(()=>{
         if(request!==auditionId)return;
         slotButtons.forEach((slot,j)=>slot.classList.toggle("sounding",pendingSlots[j]===source));
@@ -2854,11 +2870,16 @@ const instrumentBank=document.querySelector("#instrument-bank");
 const instrumentPanel=document.querySelector("#instrument-panel");
 const instrumentToggle=document.querySelector("#instrument-toggle");
 const pendingSlots=Array(7).fill(null);
+const slotOrigins=Array(7).fill(null);
+let replacementSlot=null;
 const selectedSlotSources=()=>pendingSlots.filter(source=>source!==null);
 const compositionSlots=document.querySelector("#composition-count");
 function clearInstrumentSlot(index){
   pendingSlots.splice(index,1);
   pendingSlots.push(null);
+  slotOrigins.splice(index,1);
+  slotOrigins.push(null);
+  replacementSlot=null;
 }
 let basicBeforeInstrumentEdit;
 const slotButtons=pendingSlots.map((_,index)=>{
@@ -2867,7 +2888,7 @@ const slotButtons=pendingSlots.map((_,index)=>{
   button.className="composition-slot";
   button.onclick=()=>{
     if(pendingSlots[index]===null)return;
-    clearInstrumentSlot(index);
+    replacementSlot=replacementSlot===index?null:index;
     stopAudition();
     updateInstrumentChoices();
   };
@@ -2876,6 +2897,15 @@ const slotButtons=pendingSlots.map((_,index)=>{
 });
 const instrumentButtons=new Map();
 const applyInstruments=document.querySelector("#apply-instruments");
+const removeInstrument=document.querySelector("#remove-instrument");
+removeInstrument.onclick=()=>{
+  if(replacementSlot===null)return;
+  const index=replacementSlot;
+  clearInstrumentSlot(index);
+  stopAudition();
+  updateInstrumentChoices();
+  (slotButtons[Math.min(index,selectedSlotSources().length-1)]??instrumentButtons.values().next().value).focus();
+};
 const previewCombination=document.querySelector("#preview-combination");
 previewCombination.onclick=()=>{
   if(previewCombination.getAttribute("aria-pressed")==="true")stopAudition();
@@ -2888,11 +2918,19 @@ function updateInstrumentChoices(){
   for(const [source,button] of instrumentButtons){
     const on=selected.includes(source);
     button.setAttribute("aria-pressed",String(on));
-    button.title=on?"조합에서 빼기":full?"소리 미리듣기":"조합에 추가하고 소리 듣기";
+    button.title=replacementSlot!==null?"선택한 자리에서 들어보기"
+      :on?"조합에서 빼기":full?"소리 미리듣기":"조합에 추가하고 소리 듣기";
   }
-  document.getElementById("composition-hint").textContent = full
-    ? "7/7 · 다른 악기를 누르면 소리를 들어볼 수 있어요. 교체하려면 아래에서 기존 악기를 빼 주세요."
-    : count+"/7 · 악기 카드를 누르면 첫 빈 자리에 추가돼요.";
+  removeInstrument.hidden=replacementSlot===null;
+  const hint=document.getElementById("composition-hint");
+  if(replacementSlot!==null){
+    const voice=catalog[pendingSlots[replacementSlot]];
+    hint.textContent=`${replacementSlot+1}번 ${rowName(voice)} · 악기를 누를 때마다 이 자리에서 바뀌어요.`;
+  }else{
+    hint.textContent=full
+      ? "7/7 · 바꿀 자리를 고른 뒤 악기를 눌러요. 악기만 누르면 미리 들을 수 있어요."
+      : count+"/7 · 악기를 누르면 추가되고, 찬 자리를 고르면 교체할 수 있어요.";
+  }
   compositionSlots.setAttribute("aria-label","악기 7개 중 "+count+"개 선택");
   previewCombination.disabled=!count;
   slotButtons.forEach((button,index)=>{
@@ -2911,14 +2949,17 @@ function updateInstrumentChoices(){
     button.classList.toggle("filled",!!voice);
     button.style.setProperty("--tone",voice?sourceColor(voice):"#77747e");
     button.setAttribute("aria-disabled",String(!voice));
-    button.setAttribute("aria-label",voice?`${index+1}번 ${rowName(voice)} 끄기`:`${index+1}번 빈 자리`);
+    button.setAttribute("aria-pressed",String(index===replacementSlot));
+    button.setAttribute("aria-label",voice?`${index+1}번 ${rowName(voice)} 교체 선택`:`${index+1}번 빈 자리`);
   });
   const current=band();
-  applyInstruments.disabled=count===current.length && selected.every((source,i)=>source===catalog.indexOf(instruments[current[i]]));
+  applyInstruments.disabled=count===current.length && selected.every((source,i)=>slotOrigins[i]===current[i] && source===catalog.indexOf(instruments[current[i]]));
 }
 instrumentPanel.addEventListener("close",()=>{
   stopAudition();
   pendingSlots.fill(null);
+  slotOrigins.fill(null);
+  replacementSlot=null;
   if (basicBeforeInstrumentEdit!==undefined) {
     setBasic(basicBeforeInstrumentEdit);
     introBeatEnabled=false;
@@ -2931,21 +2972,41 @@ instrumentToggle.onclick=()=>{
   stop();
   setBasic(false);
   pendingSlots.fill(null);
-  const sources=[...new Set(band().map(row=>catalog.indexOf(instruments[row])))];
-  sources.slice(0,pendingSlots.length).forEach((source,i)=>{pendingSlots[i]=source});
+  slotOrigins.fill(null);
+  replacementSlot=null;
+  for(const row of band()){
+    const source=catalog.indexOf(instruments[row]);
+    const slot=pendingSlots.indexOf(null);
+    if(slot===-1 || pendingSlots.includes(source))continue;
+    pendingSlots[slot]=source;
+    slotOrigins[slot]=row;
+  }
   updateInstrumentChoices();
   instrumentPanel.showModal();
 };
 applyInstruments.onclick=()=>{
   if(applyInstruments.disabled)return;
   const selected=selectedSlotSources();
-  const retained=new Map();
-  for(const row of band()){
-    const source=catalog.indexOf(instruments[row]);
-    if(selected.includes(source) && !retained.has(source))retained.set(source,row);
-    else takeRow(row);
-  }
-  const rows=selected.map(source=>retained.get(source) ?? source);
+  const oldSelection=selectedRow;
+  const retained=new Set(slotOrigins.filter((row,i)=>row!==null && pendingSlots[i]===catalog.indexOf(instruments[row])));
+  const removed=new Map();
+  for(const row of band())if(!retained.has(row))removed.set(row,takeRow(row));
+  const rows=selected.map((source,i)=>{
+    const origin=slotOrigins[i];
+    if(retained.has(origin))return origin;
+    const data=removed.get(origin);
+    if(data){
+      hits[source]=data.rhythm;
+      volumeLevels[source]=data.volume;
+      if(data.mute!==undefined)muted.set(source,data.mute);
+      data.patterns.forEach((pattern,beat)=>{
+        if(pattern)tapPatterns.set(source+":"+beat,pattern);
+      });
+    }
+    return source;
+  });
+  const selectedSlot=slotOrigins.indexOf(oldSelection);
+  if(selectedSlot>=0)selectedRow=rows[selectedSlot];
   resetVisibleRows(rows);
   if(!rows.includes(selectedRow))selectedRow=rows[0];
   instrumentPanel.close();
@@ -2966,7 +3027,12 @@ catalog.forEach((voice,source)=>{
   button.onclick=()=>{
     const currentSlot=pendingSlots.indexOf(source);
     const available=pendingSlots.indexOf(null);
-    if(currentSlot>=0){
+    if(replacementSlot!==null){
+      const previous=pendingSlots[replacementSlot];
+      pendingSlots[replacementSlot]=source;
+      if(currentSlot>=0 && currentSlot!==replacementSlot)pendingSlots[currentSlot]=previous;
+      previewVoices([source],button,slotOrigins[replacementSlot]);
+    }else if(currentSlot>=0){
       clearInstrumentSlot(currentSlot);
       stopAudition();
     }else if(available>=0){
@@ -2975,7 +3041,7 @@ catalog.forEach((voice,source)=>{
     }else{
       previewVoices([source],button);
       document.getElementById("composition-hint").textContent =
-        `${rowName(voice)} 미리듣기 · 추가하려면 아래에서 기존 악기를 빼 주세요.`;
+        `${rowName(voice)} 미리듣기 · 교체하려면 위에서 바꿀 자리를 골라요.`;
       return;
     }
     updateInstrumentChoices();
