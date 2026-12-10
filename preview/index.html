@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLAY JAM · 일곱 악기 시안</title>
+<title>PLAY JAM · 꽃과 반짝임 시안</title>
 <style>
 :root{color-scheme:dark;background:#211d24;color:#fff6e8;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{width:min(100% - 24px,584px);margin:auto;padding:32px 0}h1{margin:0;font-size:clamp(34px,10vw,63px);letter-spacing:-.06em}p{line-height:1.5}.grid{display:grid;grid-template-columns:minmax(72px,1.3fr) repeat(4,minmax(41px,1fr));gap:5px;align-items:center;margin:20px 0}.heading{text-align:center;color:#d9cbd8;font-size:14px}.row-label{font-weight:650}.dot{color:var(--tone);margin-right:.3em}button{border:1px solid #78687a;background:#302936;color:inherit;min-height:46px;border-radius:9px;padding:5px;font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #fff6e8;outline-offset:2px}.cell[aria-pressed="true"]{background:var(--tone);color:#211d24;font-weight:700;border-color:var(--tone)}.cell.current{outline:2px solid #f4e6fa;outline-offset:-4px}.controls{display:flex;gap:8px}.controls button{padding:8px 12px}button:disabled{opacity:.55}#status{min-height:3em;color:#e3d9e4}
  .cell{display:flex;justify-content:center;align-items:center;gap:2px}.hit{width:clamp(5px,1.4vw,8px);aspect-ratio:1;border-radius:50%;background:currentColor}
@@ -3342,6 +3342,84 @@ function drawStagePanels(now, levels, phase, animate) {
   ap.fillRect((phase / 4) * ac.width, 0, 1, ac.height);
 }
 
+function paintGardenAccents(g, levels, span, floor) {
+  // Use the same recent attacks that drive the other live graphics.
+  const recent = new Map();
+  for (const [row, ages] of levels) {
+    const label = instruments[row].label;
+    const age = Math.min(...ages);
+    recent.set(label, Math.min(age, recent.get(label) ?? Infinity));
+  }
+  const bass = recent.get("Bass") ?? Infinity;
+  const pluck = recent.get("Pluck") ?? Infinity;
+  const gardenAge = Math.max(bass, pluck);
+  const inner = Math.min(span * .62, 174);
+  const outer = span - 18;
+  const range = Math.max(0, outer - inner);
+  const scatter = i => ((i * .61803398875 + .31) % 1);
+  function dot(x,y,r,color) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(x,y,r,0,Math.PI*2);
+    g.fill();
+  }
+  g.save();
+  g.globalCompositeOperation = "source-over";
+  g.lineCap = "round";
+  if (gardenAge < 1.5) {
+    const rise = Math.min(1, Math.min(bass, pluck) / .16);
+    const fade = Math.min(1, (1.5 - gardenAge) / .48);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 21; i++) {
+        const x = 300 + side * (inner + range * scatter(i + side + 1));
+        const base = floor - 6 - (i % 3) * 2;
+        const height = rise * (9 + scatter(i + 11) * 34);
+        const bend = side * (scatter(i + 21) * 10 - 2);
+        g.globalAlpha = fade * (.32 + scatter(i + 18) * .42);
+        g.strokeStyle = "#47e282";
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(x,base);
+        g.quadraticCurveTo(x + bend * .28,base - height * .54,x + bend,base - height);
+        g.stroke();
+        if (i % 4 === 0 && rise > .48) {
+          const petal = 1.35 + scatter(i + 33) * 1.45;
+          g.globalAlpha = fade * .87;
+          for (let k = 0; k < 5; k++) {
+            const angle = k * Math.PI * 2 / 5;
+            dot(x+bend+Math.cos(angle)*petal*1.55,base-height+Math.sin(angle)*petal*1.55,petal,"#edb27f");
+          }
+          dot(x+bend,base-height,1.4,"#fff1c6");
+        }
+      }
+    }
+  }
+  for (const [voice, side, color, centerY] of [
+    ["Drums", -1, "#ff526d", 246], ["Bell", 1, "#fff2af", 218]
+  ]) {
+    const age = recent.get(voice) ?? Infinity;
+    if (age >= .38) continue;
+    const progress = age / .38;
+    const centerX = 300 + side * (inner + range * .48);
+    for (let i = 0; i < 5; i++) {
+      const angle = i * 2.399963;
+      const distance = (12 + scatter(i+3)*18) * Math.sqrt(progress);
+      const x = centerX + Math.cos(angle) * distance;
+      const y = centerY + Math.sin(angle) * distance;
+      const size = (i % 2 ? 2.7 : 4.7) * (1 - progress * .42);
+      g.globalAlpha = .9 * (1-progress);
+      g.strokeStyle = color;
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.moveTo(x-size,y); g.lineTo(x+size,y);
+      g.moveTo(x,y-size); g.lineTo(x,y+size);
+      g.stroke();
+      dot(x,y,1.1,"#fff7e2");
+    }
+  }
+  g.restore();
+}
+
 function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
   const g=light.getContext("2d"),icons=new Map();
   for(const i of (main ? activeRows : rows)){const img=new Image();img.src=noteAssets[i];icons.set(i,img)}
@@ -3805,6 +3883,7 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
     }
     const span=main?(300+sideRoom)*.92:288;
     const floor=main ? 700 : 665;
+    if (moving) paintGardenAccents(g, levels, span, floor);
     const singleCast=true;
     const planeOn=!singleCast && running && flightPair.every(row=>row!==undefined && volumeLevels[row] && (freeze || !waitingLoops.has(row)));
     const backbeat=loops.find(row=>instruments[row].label==="Backbeat");
