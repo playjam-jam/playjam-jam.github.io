@@ -2158,7 +2158,14 @@ const beatVoices={
 
 
   const time = .006;
-  const percussion = {kick:vocalKick,snare:vocalSnare,ch:vocalCh,hat:vocalHat,click:tongueClick};
+  const percussion = {
+    kick:vocalKick,snare:vocalSnare,ch:vocalCh,hat:vocalHat,click:tongueClick,
+    rim:(t,v)=>{
+      tone(t,{from:256,to:116,peak:.22*v,attack:.004,len:.059});
+      burst(t+.003,{freq:1330,q:.9,peak:.32*v,attack:.005,len:.075,to:790});
+    },
+    breath:(t,v)=>burst(t,{freq:2420,q:.64,peak:.28*v,attack:.012,len:.14,to:1360})
+  };
   if (percussion[name]) percussion[name](time,1);
   else beatVoices[name](name==="2"?65.4:130.81,time,1,.2);
   return context.startRendering();
@@ -2261,14 +2268,21 @@ melodies.forEach((bars,index)=>{
 const catalog = instruments.slice();
 const grooveSlots=[0,.29,.51,.79];
 const loopSounds={
-  B:["bb-kick",.34,.18], P:["bb-snare",.35,.15], T:["bb-hat",.23,.065],
-  K:["bb-click",.22,.08], W:["bb-5",.27,.19],
-  L:[catalog[2].sample,.51,.26], D:["bb-4",.39,.18]
+  B:["bb-kick",.48,.18], P:["bb-snare",.48,.15], T:["bb-hat",.31,.065],
+  K:["bb-click",.43,.08], W:["bb-5",.45,.19],
+  L:[catalog[2].sample,.57,.27], D:["bb-4",.42,.18]
 };
+const loopVoicings={
+  Backbeat:{P:["bb-rim",.51,.095]},
+  Shuffle:{T:["bb-breath",.31,.14],C:["bb-rim",.33,.08]},
+  Offbeat:{C:["bb-1",.48,.09]},
+  Fill:{C:["bb-breath",.35,.125],P:["bb-rim",.46,.10]}
+};
+const layeredPercussion={rim:"bb-rim",breath:"bb-breath"};
 const melodySounds=[
-  [catalog[1].sample,-12,.39], [catalog[3].sample,-12,.39],
-  ["bb-3",-12,.46], [catalog[2].sample,-24,.50],
-  [catalog[melodicStart+1].sample,-7,.19]
+  [catalog[1].sample,-12,.46], [catalog[3].sample,-12,.47],
+  ["bb-3",-12,.48], [catalog[2].sample,-24,.54],
+  [catalog[melodicStart+1].sample,-7,.31]
 ];
 function playLeadBeat(voice,bar,beat,start,seconds,bus,entry=null,row=null){
   const [sample,transpose,gain]=melodySounds[Number(voice.label.at(-1))-1];
@@ -2581,8 +2595,8 @@ let inputFocus=null;
 function playbackLevel(row){
   if(row<0)return 1;
   const voice=instruments[row];
-  const backing=voice.melody ? .45 : voice.phrase ? .5 : 1;
-  return volumeLevels[row]/100*backing;
+  const level=voice.melody ? .86 : voice.phrase ? .94 : 1.12;
+  return volumeLevels[row]/100*level;
 }
 function applyInputMix(row,output){
   const now=context.currentTime, normal=playbackLevel(row);
@@ -2594,7 +2608,7 @@ function applyInputMix(row,output){
     gain.cancelScheduledValues(now);
     gain.setValueAtTime(current,now);
   }
-  gain.setTargetAtTime(normal*(duck ? Math.pow(10,-3/20) : 1),now,.018);
+  gain.setTargetAtTime(normal*(duck ? .91 : 1),now,.018);
   if(duck)gain.setTargetAtTime(normal,inputFocus.end,.055);
 }
 function focusInput(row){
@@ -2764,7 +2778,7 @@ async function previewVoices(sources,button,rhythmRow=null){
     let end=start;
     sources.forEach((source,i)=>{
       const voice=catalog[source],time=start+i*interval;
-      const duration=Math.min(voice.length,sequence?interval*.75:.55);
+      const duration=Math.min(instrumentStrikeLength(voice,1,interval),sequence?interval*.75:.55);
       if(rhythmRow!==null && hits[rhythmRow].some(Boolean)){
         hits[rhythmRow].forEach((count,beat)=>{
           const strikes=count>=5?1:count;
@@ -3380,6 +3394,8 @@ async function audioReady() {
       buffers.set(name,await softenRecordedSample(buffer,sampleToneCutoffs[name]));
     }).concat(catalog.filter(voice=>voice.beatbox).map(async voice=>{
       buffers.set(voice.sample,await renderJamBeatbox(voice.beatbox));
+    }),Object.entries(layeredPercussion).map(async ([voice,sample])=>{
+      buffers.set(sample,await renderJamBeatbox(voice));
     }))).catch(error => { loading = undefined; throw error; });
   }
   await loading;
@@ -3493,17 +3509,31 @@ function grooveStrikeTiming(row,beat,count,strike){
   const swing=count===4 && (strike===1 || strike===3) ? .04 : 0;
   return {offset:Math.min(.98,offset+swing),strength:strike===0 ? 1 : strike%2 ? .55 : .78};
 }
+// Give the acoustic and sustained sounds distinct note lengths and levels in the same pattern.
+const instrumentVoicings={
+  Keys:{gain:.23,length:.31},
+  "Acoustic Guitar":{gain:.42,length:.085},
+  "Clean Guitar":{gain:.44,length:.38,pitches:[55,62,67,62]},
+  "Drive Guitar":{gain:.32,length:.22},
+  Bell:{gain:.23,length:.24},
+  Pluck:{gain:.29,length:.115},
+  Organ:{gain:.24,length:.49},
+  Chord:{gain:.23}
+};
 function instrumentStrikeLength(voice,count,interval){
   if(count>=5)return (1+(count-5)/8)*interval;
-  return voice.partials && count>1 ? Math.min(voice.length,interval/count*.86) : voice.length;
+  const length=instrumentVoicings[voice.label]?.length??voice.length;
+  return count>1 ? Math.min(length,interval/count*.9) : length;
 }
 function instrumentStrike(voice,beat,strike){
   const kick=voice.sample==="kick";
+  const voicing=instrumentVoicings[voice.label];
+  const pitches=voicing?.pitches??voice.pitches;
   return {
-    sample:kick ? (strike ? (strike%2?"bb-hat":"bb-snare") : "bb-kick")
+    sample:kick ? (strike ? (strike%2?"bb-hat":"bb-rim") : "bb-kick")
       : voice.sample==="hat" ? "bb-hat" : voice.sample,
-    gain:kick ? (strike?.36:.50) : voice.sample==="hat"?.27:voice.gain,
-    pitch:voice.pitches?.[(beat+strike)%voice.pitches.length]
+    gain:kick ? (strike?.42:.55) : voice.sample==="hat"?.32:voicing?.gain??voice.gain,
+    pitch:pitches?.[(beat+strike)%pitches.length]
   };
 }
 function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
@@ -3520,11 +3550,12 @@ function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
       const onset=time+grooveSlots[slot]*beatLength;
       if(letter==="." || (entry!==null && onset<entry)) return;
       const sound=catalog[syllables[letter]];
-      const [sample,gain,length]=loopSounds[letter]??[sound.sample,sound.gain*.68,sound.length];
+      const [sample,gain,length]=loopVoicings[voice.label]?.[letter]
+        ??loopSounds[letter]??[sound.sample,sound.gain*.72,sound.length];
       const secondBar=Math.floor(scheduledBeatNumber/beatCount)%2===1;
       const pitch=letter==="L"?(secondBar?[36,43,41,43]:[36,43,36,43])[beat]
         :letter==="D"?[55,60,57,62][beat]:undefined;
-      const accent=[1,.42,.73,secondBar?.68:.53][slot];
+      const accent=[1,.56,.80,secondBar?.76:.68][slot];
       queueBar(index,onset,sound);
       sampleHit(sample,onset,gain*accent,length,pitch,routes.get(index));
     });
@@ -3589,6 +3620,8 @@ function schedule() {
     const scheduled = {beat,ordinal:scheduledBeatNumber,start:nextBeat,length:beatLength};
     if(basic){
       const beatBus=mixRoute(-1);
+      const layered=hits.some((row,index)=>volumeLevels[index] && row.some(Boolean));
+      beatBus.gain.setTargetAtTime(layered?.59:1,nextBeat,.035);
       if(beat===0 || beat===2)sampleHit("bb-kick",nextBeat,beat===0?.40:.30,.18,undefined,beatBus);
       else sampleHit("bb-snare",nextBeat+beatLength*.022,beat===1?.30:.36,.16,undefined,beatBus);
       sampleHit("bb-hat",nextBeat+beatLength*.53,beat%2?.18:.11,.064,undefined,beatBus,false);
@@ -3628,8 +3661,9 @@ function start() {
   if (timer !== undefined || !wantPlayback) return;
   master = context.createGain();
   compressor = context.createDynamicsCompressor();
-  compressor.threshold.value = -15;
-  compressor.ratio.value = 5;
+  compressor.threshold.value = -12;
+  compressor.ratio.value = 2.8;
+  compressor.release.value = .16;
   master.gain.value = .8;
   spectrum = context.createAnalyser();
   spectrum.smoothingTimeConstant = .72;
@@ -3782,7 +3816,8 @@ async function strikeKey(row,beat){
     if(coincides && scheduled.time>now)scheduled.cancel();
     if(!coincides || scheduled.time>now){
       const {sample,gain,pitch}=instrumentStrike(voice,beat,draftCount>=5?0:draftCount-1);
-      sampleHit(sample,now,gain*volumeLevels[row]/100,voice.length,pitch,master||context.destination);
+      const duration=instrumentStrikeLength(voice,draftCount,60/Number(tempo.value));
+      sampleHit(sample,now,gain*playbackLevel(row),duration,pitch,master||context.destination);
       queueBar(row,now);
     }
     loopStrikes.delete(key);
