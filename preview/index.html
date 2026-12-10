@@ -183,7 +183,6 @@ button:focus-visible{outline:2px solid white!important;outline-offset:1px}
 #grid .cell{background:none;border-radius:0;box-shadow:none;color:white;outline:none}
 #grid .cell[aria-pressed="false"]::before{content:"";width:4px;height:4px;border-radius:50%;background:#929292}
 #grid .cell.current{background:#ffffff0d}
-#grid .cell.current::before{background:white}
 
 @media(hover:hover){#grid .cell:hover{background:#ffffff1f}}
 #grid .cell:active{background:#ffffff32}
@@ -394,7 +393,7 @@ body #editor #rowMenu #drop{color:#ff9cac}
 #editor .volume-panel input{min-width:64px;flex:1}
 body #editor .copyVoice{font-size:19px}
 #grid .row-label{scroll-margin-top:84px}
-</style><style>#grid .cell{user-select:none;-webkit-touch-callout:none}body #editor #grid button.long-note{background-image:linear-gradient(var(--tone),var(--tone));background-repeat:no-repeat;background-size:65% 2px;background-position:center 85%}</style><style>#grid button.cell{position:relative;touch-action:pan-y}#grid button.long-note{background-image:none!important}</style><style>
+</style><style>#grid .cell{user-select:none;-webkit-touch-callout:none}body #editor #grid button.long-note{background-image:linear-gradient(#dedede,#dedede);background-repeat:no-repeat;background-size:65% 2px;background-position:center 85%}</style><style>#grid button.cell{position:relative;touch-action:pan-y}#grid button.long-note{background-image:none!important}</style><style>
 #bandJump,#loopJump,:is(#bank,#instrument-bank) .pin,:is(#bank,#instrument-bank) .voice-volume,#favorites,#baseBeat::after,:is(#bank,#instrument-bank) .phrase-row::after{display:none!important}
 #editor :is(#bank,#instrument-bank){position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px 0 10px}
 #editor :is(#bank,#instrument-bank)>div{display:block;background:none;min-width:0}
@@ -798,18 +797,6 @@ body #editor :is(#bank,#instrument-bank) button.phrase-row{
  max-height:var(--jam-row-control-height);align-self:center;line-height:1.2;
 }
 </style><style>body #editor #grid .row-label .voice-name,body #editor #choices .voice-option button:not(.sound-preview){white-space:nowrap;overflow-wrap:normal;word-break:normal}</style><style>
-body #editor #grid button.cell {
-  transition: background-color 100ms ease-out;
-}
-body #editor #grid button.cell.current,
-body #editor #grid button.cell.current[aria-pressed=true] {
-  background-color: #171719;
-  transition-duration: 0ms;
-}
-body #editor #grid button.cell.current[aria-pressed=false]::before {
-  background-color: #575759;
-}
-</style><style>
 body #editor #jump{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 #editor #jump #baseBeat{order:0}
 #animals{order:1;display:flex;gap:4px}
@@ -1189,8 +1176,15 @@ body.jam-design #editor #rack #grid .audition {
 }
 body.jam-design #editor #grid .audition .instrument-icon { width: 18px; height: 18px; object-fit: contain; }
 body.jam-design #editor #grid .voice-name { font: inherit; }
-body.jam-design #editor #grid .cell[aria-pressed=true] { background: color-mix(in srgb,var(--tone) 14%,#101012); }
-body.jam-design #editor #grid .cell[aria-pressed=false] { background: transparent; }
+body.jam-design #editor #grid button.cell { transition: none; }
+body.jam-design #editor #grid button.cell[aria-pressed=true] {
+  background: #313133;
+}
+body.jam-design #editor #grid button.cell[aria-pressed=false] { background: transparent; }
+body.jam-design #editor #grid button.cell.current { box-shadow: none; }
+body.jam-design #editor #grid button.cell.current[aria-pressed=false]::before {
+  background: #929292;
+}
 body.studio.jam-design #editor #bank {
   grid-template-columns: repeat(5,minmax(0,1fr));
   gap: 4px;
@@ -3372,7 +3366,7 @@ function paintLengths(i){
    const len=n>=5?1+(n-5)/8:0;
    for(let j=0;j<len;j++){
      const line=document.createElement("span");line.className="tail";
-     line.style.cssText="position:absolute;pointer-events:none;left:0;bottom:"+(3+b%3*2)+"px;height:4px;border-radius:2px;background:var(--tone);width:"+Math.min(1,len-j)*100+"%";
+     line.style.cssText="position:absolute;pointer-events:none;left:0;bottom:"+(3+b%3*2)+"px;height:4px;border-radius:2px;background:#dedede;width:"+Math.min(1,len-j)*100+"%";
      cells[(b+j)%beatCount].append(line);
    }
  });
