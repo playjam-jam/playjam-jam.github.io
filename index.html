@@ -4844,8 +4844,8 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
     const t=Math.max(0,Math.min(1,elapsed/Math.max(.025,duration)));
     return ordinal+t*(2-t);
   }
-  function paintCast(span,baseline,rabbitTime,rabbitActive,nature,previewMotion,opacity=1){
-    g.save();g.globalCompositeOperation="source-over";g.globalAlpha=.91*opacity;g.shadowColor="rgba(255,255,255,.36)";g.shadowBlur=3;
+  function paintCast(span,baseline,rabbitTime,rabbitActive,nature,previewMotion,fishRise){
+    g.save();g.globalCompositeOperation="source-over";g.globalAlpha=.91;g.shadowColor="rgba(255,255,255,.36)";g.shadowBlur=3;
     for(const [voice,age] of nature){
       const character=voice.phrase && loopCharacters.get(voice.label);
       const lane=voice.label.charCodeAt(0)*.37+voice.label.length;
@@ -4870,7 +4870,7 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
         const air=Math.max(0,(phase-gait.plant)/(1-gait.plant));
         const arc=4*air*(1-air);
         const fish=voice.label==="fish";
-        const altitude=fish ? (1-Math.cos(clock*.26))*(main?180:150) : gait.height*arc;
+        const altitude=fish ? Math.min((1-Math.cos(clock*.26))*(main?180:150),fishRise) : gait.height*arc;
         const spring=1+gait.stretch*(arc-.4);
         const pose=Math.floor(cycle*count)%count;
         const halfWidth=voice.label==="Shuffle"?76.8:70;
@@ -5270,18 +5270,22 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
       : introPlaying && moving ? introPosition : moving ? animalMotionAt(now) : 0;
     for(const [actor] of actors)motionByVoice.set(actor,motion);
     const total=actors.length+Number(!!pandaOn)+Number(!!penguinOn)+Number(!!planeOn);
-    const cols=Math.min(total,Math.max(2,Math.ceil(Math.sqrt(total*span/225))));
+    // Reserve the last slot at seven so the eighth character cannot switch the layout.
+    const capacity=total>=7?Math.max(8,total):Math.max(1,total);
+    const columns=2*span>=capacity*190?capacity:Math.ceil(capacity/2);
+    const width=2*span/columns;
+    const height=520/Math.ceil(capacity/columns);
+    const scale=Math.min(1,(width-6)/184,(height-8)/215);
+    const fishRise=total<=1?Infinity:Math.max(0,(height-8)/scale-106);
     let slot=0;
     function enterSlot(){
       g.save();
       if(total<=1)return span;
-      const width=2*span/cols, height=520/Math.ceil(total/cols);
-      const left=300-span+(slot%cols)*width, bottom=floor-520+height*(1+Math.floor(slot/cols));
+      const left=300-span+(slot%columns)*width, bottom=floor-520+height*(1+Math.floor(slot/columns));
       slot++;
-      const scale=Math.min(1,(width-6)/220,(height-6)/520);
       g.beginPath();g.rect(left+1,bottom-height+1,width-2,height-2);g.clip();
       g.translate(left+width/2,bottom-3);g.scale(scale,scale);g.translate(-300,-floor);
-      return (width-6)/(2*scale);
+      return (width-16)/(2*scale);
     }
     if(planeOn){
       const room=enterSlot(),phase=freeze?.36:moving?(Math.max(0,rabbitTime)*Number(tempo.value)/60%16)/12:.36;
@@ -5326,7 +5330,7 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
     }
     for(const [voice,age] of actors){
       const room=enterSlot();
-      paintCast(room,floor,animalTime,moving,new Map([[voice,age]]),main&&!running&&moving&&!freeze);
+      paintCast(room,floor,animalTime,moving,new Map([[voice,age]]),main&&!running&&moving&&!freeze,fishRise);
       g.restore();
     }
 
