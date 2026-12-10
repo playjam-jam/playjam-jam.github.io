@@ -2286,14 +2286,14 @@ const melodySounds=[
   ["bb-3",-12,.48], [catalog[2].sample,-24,.54],
   [catalog[melodicStart+1].sample,-7,.31]
 ];
-function playLeadBeat(voice,bar,beat,start,seconds,bus,entry=null,row=null){
+function playLeadBeat(voice,bar,beat,start,seconds,bus,entry=null,row=null,layerGain=1){
   const [sample,transpose,gain]=melodySounds[Number(voice.label.at(-1))-1];
   for(const [onset,pitch,duration] of voice.melody[bar%voice.melody.length]){
     if(Math.floor(onset)!==beat)continue;
     const offset=onset-beat;
     const time=start+(offset+(offset>=.5?.025:0))*seconds;
     if(entry!==null && time<entry)continue;
-    sampleHit(sample,time,gain*(offset?.72:1),duration*seconds,pitch+transpose,bus,row!==null);
+    sampleHit(sample,time,gain*(offset?.72:1)*layerGain,duration*seconds,pitch+transpose,bus,row!==null);
     if(row!==null)queueBar(row,time);
   }
 }
@@ -3392,12 +3392,11 @@ async function softenRecordedSample(buffer,cutoff){
   voice.start();
   return offline.startRendering();
 }
-async function audioReady() {
+function prepareAudio() {
   if (!context) {
     const AudioEngine = window.AudioContext || window.webkitAudioContext;
     context = new AudioEngine();
   }
-  await context.resume();
   if (!loading) {
     prepareTones();
     loading = Promise.all(Object.entries(samples).map(async ([name, sample]) => {
@@ -3411,8 +3410,17 @@ async function audioReady() {
       buffers.set(sample,await renderJamBeatbox(voice));
     }))).catch(error => { loading = undefined; throw error; });
   }
-  await loading;
+  return loading;
 }
+
+async function audioReady(){
+  const ready=prepareAudio();
+  await context.resume();
+  await ready;
+}
+
+// Prepare samples as the editor appears. Playback still starts from a user gesture.
+jamStart.addEventListener("close",()=>{prepareAudio().catch(()=>{});},{once:true});
 
 const extendedNotes=new WeakMap();
 function extendNote(buf,keys){
@@ -3516,7 +3524,27 @@ function queueBar(row,start,natureVoice){
   recent.push(start);barAttacks.set(row,recent);
 }
 const liveStrikes=new Map(), loopStrikes=new Map();
-const overlapWindow=.065;
+const overlapWindow=.04;
+const backbeatSamples=new Set(["kick","bb-kick","bb-snare","bb-rim"]);
+
+function layerLevel(beat){
+  const layers=hits.reduce((count,row,index)=>{
+    const voice=instruments[index];
+    if(!row[beat] || !volumeLevels[index] || waitingLoops.has(index) || backbeatSamples.has(voice.sample))return count;
+    if(voice.melody && index!==soundingMelody)return count;
+    return count+1;
+  },0);
+  return Math.max(.82,1-Math.max(0,layers-1)*.06);
+}
+
+function clearCellStrikes(key){
+  const now=context?.currentTime;
+  for(const strike of loopStrikes.get(key)??[]){
+    if(strike.time>now)strike.cancel();
+  }
+  loopStrikes.delete(key);
+  liveStrikes.delete(key);
+}
 function grooveStrikeTiming(row,beat,count,strike){
   const offset=tapPatterns.get(row+":"+beat)?.[strike]??strike/count;
   const swing=count===4 && (strike===1 || strike===3) ? .04 : 0;
@@ -3549,13 +3577,13 @@ function instrumentStrike(voice,beat,strike){
     pitch:pitches?.[(beat+strike)%pitches.length]
   };
 }
-function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
+function hit(index, beat, time, strength = 1, entry = null, strike = 0, layerGain = 1) {
   const voice = instruments[index];
   if (!volumeLevels[index]) return;
   mixRoute(index);
   const count = hits[index][beat];
   if(voice.melody){
-    playLeadBeat(voice,Math.floor(Math.max(0,scheduledBeatNumber)/4),beat%4,time,beatLength,routes.get(index),entry,index);
+    playLeadBeat(voice,Math.floor(Math.max(0,scheduledBeatNumber)/4),beat%4,time,beatLength,routes.get(index),entry,index,layerGain);
     return;
   }
   if(voice.phrase){
@@ -3570,7 +3598,8 @@ function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
         :letter==="D"?[55,60,57,62][beat]:undefined;
       const accent=[1,.56,.80,secondBar?.76:.68][slot];
       queueBar(index,onset,sound);
-      sampleHit(sample,onset,gain*accent,length,pitch,routes.get(index));
+      const level=backbeatSamples.has(sample)?1:layerGain;
+      sampleHit(sample,onset,gain*accent*level,length,pitch,routes.get(index));
     });
     return;
   }
@@ -3579,24 +3608,27 @@ function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
   if(Math.abs(time-(liveStrikes.get(key)??-Infinity))<overlapWindow)return;
   queueBar(index,time);
   const {sample,gain,pitch}=instrumentStrike(voice,beat,strike);
-  const cancel=sampleHit(sample, time, gain*strength, duration, pitch, routes.get(index),true,count>=5);
-  loopStrikes.set(key,{time,cancel});
+  const level=backbeatSamples.has(sample)?1:layerGain;
+  const cancel=sampleHit(sample,time,gain*strength*level,duration,pitch,routes.get(index),true,count>=5);
+  const recent=(loopStrikes.get(key)??[]).filter(strike=>strike.time>=context.currentTime-overlapWindow);
+  recent.push({time,cancel});
+  loopStrikes.set(key,recent);
 
 }
 
-function playSubdivisions(index, beat, start, count) {
+function playSubdivisions(index, beat, start, count, layerGain) {
   if(instruments[index].melody){
-    if(index===soundingMelody)hit(index,beat,start);
+    if(index===soundingMelody)hit(index,beat,start,1,null,0,layerGain);
     return;
   }
   if(instruments[index].phrase){
     if(beat===0 && waitingLoops.delete(index)) render();
-    if(count && !waitingLoops.has(index)) hit(index,beat,start);
+    if(count && !waitingLoops.has(index)) hit(index,beat,start,1,null,0,layerGain);
     return;
   }
   for (let strike = 0; strike < (count>=5?1:count); strike++) {
     const {offset,strength}=grooveStrikeTiming(index,beat,count,strike);
-    hit(index,beat,start+offset*beatLength,strength,null,strike);
+    hit(index,beat,start+offset*beatLength,strength,null,strike,layerGain);
   }
 }
 
@@ -3653,7 +3685,8 @@ function schedule() {
       soundingMelody=selected;
       if(waitingLoops.delete(selected))render();
     }
-    hits.forEach((row, index) => playSubdivisions(index, beat, nextBeat, row[beat]));
+    const layerGain=layerLevel(beat);
+    hits.forEach((row,index)=>playSubdivisions(index,beat,nextBeat,row[beat],layerGain));
     const marker = setTimeout(() => {
       markers.delete(marker);
       playingBeat = scheduled;
@@ -3764,16 +3797,14 @@ function toggle(index, beat) {
     if(on && master && !melody){
       const now=context.currentTime;
       // Join the last scheduled beat, retaining the shared loop phase.
-      hit(index,(cursor+beatCount-1)%beatCount,nextBeat-beatLength,1,now);
+      const beat=(cursor+beatCount-1)%beatCount;
+      hit(index,beat,nextBeat-beatLength,1,now,0,layerLevel(beat));
     }
     render();
     if(on && !wantPlayback) readyToStart();
     return;
   }
-  if(inputBeatTap(index,beat)){
-    cueInputBloom(index,beat);
-    if(!wantPlayback)readyToStart();
-  }
+  strikeCell(index,beat);
 }
 
 function stop() {
@@ -3807,34 +3838,38 @@ function stop() {
   render();
 }
 
-async function strikeKey(row,beat){
+async function strikeCell(row,beat){
   const voice=instruments[row],key=row+":"+beat;
   selectedBeat=beat;
   const draftCount=inputBeatTap(row,beat);
   if(!draftCount){
-    const scheduled=loopStrikes.get(key);
-    if(scheduled && context && scheduled.time>context.currentTime)scheduled.cancel();
-    loopStrikes.delete(key);
-    liveStrikes.delete(key);
+    clearCellStrikes(key);
     render();
     return;
   }
   cueInputBloom(row,beat);
   const request=playbackRequest;
   try{
-    if(!buffers.has(voice.sample)||context.state!=="running")await audioReady();
-    if(request!==playbackRequest || finished)return;
-    const now=context.currentTime, scheduled=loopStrikes.get(key);
-    const coincides=scheduled && Math.abs(scheduled.time-now)<overlapWindow;
-    if(coincides && scheduled.time>now)scheduled.cancel();
-    if(!coincides || scheduled.time>now){
-      const {sample,gain,pitch}=instrumentStrike(voice,beat,draftCount>=5?0:draftCount-1);
-      const duration=instrumentStrikeLength(voice,draftCount,60/Number(tempo.value));
-      sampleHit(sample,now,gain*playbackLevel(row),duration,pitch,master||context.destination);
-      queueBar(row,now);
+    if(!buffers.has(voice.sample)||context?.state!=="running")await audioReady();
+    if(request!==playbackRequest || finished || !visibleRows.has(row) || !hits[row][beat])return;
+    if(volumeLevels[row]){
+      const now=context.currentTime;
+      const recent=loopStrikes.get(key)??[];
+      const justPlayed=recent.some(strike=>strike.time<=now && now-strike.time<overlapWindow);
+      loopStrikes.set(key,recent.filter(strike=>{
+        if(strike.time<=now || strike.time-now>=overlapWindow)return true;
+        strike.cancel();
+        return false;
+      }));
+      if(!justPlayed){
+        const {sample,gain,pitch}=instrumentStrike(voice,beat,draftCount-1);
+        const duration=instrumentStrikeLength(voice,draftCount,60/Number(tempo.value));
+        const level=backbeatSamples.has(sample)?1:layerLevel(beat);
+        sampleHit(sample,now,gain*playbackLevel(row)*level,duration,pitch,master||context.destination);
+        queueBar(row,now);
+      }
+      liveStrikes.set(key,now);
     }
-    loopStrikes.delete(key);
-    liveStrikes.set(key,now);
     if(!wantPlayback)await readyToStart();else render();
   }catch{render();status.textContent="소리를 열지 못했어요. 다시 눌러 주세요."}
 }
@@ -3849,6 +3884,7 @@ window.addEventListener("keydown", event => {
   if (["Delete","Backspace"].includes(event.key)) {
     event.preventDefault();
     if(!band().includes(selectedRow)||rack.classList.contains("loops"))return; tapStarts.delete(selectedRow+":"+selectedBeat);tapPatterns.delete(selectedRow+":"+selectedBeat);hits[selectedRow][selectedBeat] = 0;
+    clearCellStrikes(selectedRow+":"+selectedBeat);
     render();
     return;
   }
@@ -3867,7 +3903,7 @@ window.addEventListener("keydown", event => {
   const cell=buttons[selectedRow][beat>=0?beat:selectedBeat];
   cell.focus({preventScroll:true});
   cell.scrollIntoView({block:"nearest",inline:"nearest"});
-  if(keyBeat>=0)strikeKey(selectedRow,beat);
+  if(keyBeat>=0)strikeCell(selectedRow,beat);
   else if(beat>=0)cell.click();
 });
 transport.addEventListener("click", () => {
