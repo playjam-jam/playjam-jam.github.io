@@ -1875,9 +1875,14 @@ body.studio.jam-design #editor #undo-instrument {
   display:none !important;
 }
 @media(min-width:650px) {
+  body.studio.jam-design #editor #rack #grid .row-label > .audition {
+    grid-template-columns:20px minmax(max-content,1fr) 6px;
+    grid-template-rows:auto;
+  }
   body.studio.jam-design #editor #rack #grid .row-label > .audition::after {
-    position:static; display:block; flex:0 0 4px; width:4px; height:4px;
-    margin-left:auto; margin-right:3px; transform:translateY(-1px) rotate(45deg); opacity:.55;
+    position:static; display:block; grid-column:3; grid-row:1;
+    width:5px; height:5px; justify-self:center; align-self:center;
+    transform:translateY(-1px) rotate(45deg); opacity:.72;
   }
 }
 body.studio.jam-design #editor .stage-board .wave-panel {
@@ -2196,16 +2201,16 @@ addTone("Organ","#F892FF",[[1,1],[2,.64],[3,.28],[4.01,.18]],.7,.62,[55,60,64,60
 const waitingLoops=new Set();
 const syllables={B:6,P:7,C:8,T:9,K:10,L:12,D:14,W:15};
 for(const [label,color,score] of [
- ["Bounce","#FF689D","B... .... B... ...."],
- ["Low End","#9E93FF","L... ..D. L.L. K.D."],
+ ["Bounce","#FF689D","B... ...B ..B. ...B"],
+ ["Low End","#9E93FF","L... ..L. L..L ...."],
  ["Scratch","#54E5DB","..W. K..K W.TW C.K."]
 ]) instruments.push({label,color,phrase:score.split(" ")});
 for(const [label,color,score] of [
- ["Hi-Hat","#6deaff","T.T. T.T. T.T. T.TT"],
+ ["Hi-Hat","#6deaff","..T. .TT. ..T. .T.T"],
  ["Click","#f5bd75","K..K .... ..K. K.K."],
- ["Backbeat","#ff8cac",".... P... .... P..."],
- ["Doop","#c29dff","D... ..D. D.D. ...D"],
- ["Shuffle","#71edba","B..T C..T B..B C.T."],
+ ["Backbeat","#ff8cac",".... P... ...P P..."],
+ ["Doop","#c29dff","...D ..D. .... ..D."],
+ ["Shuffle","#71edba",".T.T C..T .T.T C..T"],
  ["Offbeat","#ffa883","..C. ..K. ..C. ..K."],
  ["Fill","#e096ff","B... ..B. P.P. CCP."]
 ]) instruments.push({label,color,phrase:score.split(" ")});
@@ -2249,23 +2254,28 @@ melodies.forEach((bars,index)=>{
   instruments.push({label:"Melody "+(index+1),color:melodyColors[index],melody:bars,phrase:slots.map(beat=>beat.join(""))});
 });
 const catalog = instruments.slice();
+const grooveSlots=[0,.29,.51,.79];
+const loopSounds={
+  B:["kick",.21,.19], P:["snare",.19,.17], T:["hat",.10,.065],
+  L:[catalog[2].sample,.54,.26], D:[catalog[3].sample,.38,.16]
+};
+const melodySounds=[
+  [catalog[1].sample,0,.47], [catalog[3].sample,0,.47],
+  [catalog[4].sample,0,.39], [catalog[2].sample,-24,.55],
+  [catalog[melodicStart+1].sample,0,.26]
+];
 function playLeadBeat(voice,bar,beat,start,seconds,bus,entry=null,row=null){
+  const [sample,transpose,gain]=melodySounds[Number(voice.label.at(-1))-1];
   for(const [onset,pitch,duration] of voice.melody[bar%voice.melody.length]){
     if(Math.floor(onset)!==beat)continue;
-    const time=start+(onset-beat)*seconds;
+    const offset=onset-beat;
+    const time=start+(offset+(offset>=.5?.025:0))*seconds;
     if(entry!==null && time<entry)continue;
-    sampleHit("jam-lead",time,.26,duration*seconds,pitch,bus,row!==null);
+    sampleHit(sample,time,gain*(offset?.72:1),duration*seconds,pitch+transpose,bus,row!==null);
     if(row!==null)queueBar(row,time);
   }
 }
 function prepareTones() {
-  const lead=context.createBuffer(1,context.sampleRate*2,context.sampleRate);
-  const pcm=lead.getChannelData(0);
-  for(let i=0;i<pcm.length;i++){
-    const t=i/context.sampleRate,w=2*Math.PI*261.626*t;
-    pcm[i]=.78*(Math.sin(w+.55*Math.exp(-7*t)*Math.sin(3*w))+.22*Math.sin(2*w)+.07*Math.sin(3*w))*Math.exp(-1.3*t);
-  }
-  buffers.set("jam-lead",lead);
   for(const voice of catalog.slice(melodicStart)){ if(voice.phrase) continue;
     const buffer=context.createBuffer(1,context.sampleRate*2,context.sampleRate);
     const data=buffer.getChannelData(0);
@@ -2753,15 +2763,17 @@ async function previewVoices(sources,button,rhythmRow=null){
         hits[rhythmRow].forEach((count,beat)=>{
           const strikes=count>=5?1:count;
           for(let strike=0;strike<strikes;strike++){
-            const offset=tapPatterns.get(rhythmRow+":"+beat)?.[strike]??strike/strikes;
+            const {offset,strength}=grooveStrikeTiming(rhythmRow,beat,count,strike);
+            const {sample,gain,pitch}=instrumentStrike(voice,beat,strike);
             const onset=time+(beat+offset)*interval;
-            const length=count>=5?interval*(1+(count-5)/8):Math.min(duration,interval/strikes*.9);
-            sampleHit(voice.sample,onset,voice.gain*(strike?.72:1),length,voice.pitches?.[0],bus,false);
+            const length=instrumentStrikeLength(voice,count,interval);
+            sampleHit(sample,onset,gain*strength,length,pitch,bus,false,count>=5);
             end=Math.max(end,onset+length+.12);
           }
         });
       }else{
-        sampleHit(voice.sample,time,voice.gain,duration,voice.pitches?.[0],bus,false);
+        const {sample,gain,pitch}=instrumentStrike(voice,0,0);
+        sampleHit(sample,time,gain,duration,pitch,bus,false);
         end=time+duration+.12;
       }
       if(sequence)setTimeout(()=>{
@@ -3465,7 +3477,24 @@ function queueBar(row,start,natureVoice){
 }
 const liveStrikes=new Map(), loopStrikes=new Map();
 const overlapWindow=.065;
-function hit(index, beat, time, strength = 1, entry = null) {
+function grooveStrikeTiming(row,beat,count,strike){
+  const offset=tapPatterns.get(row+":"+beat)?.[strike]??strike/count;
+  const swing=count===4 && (strike===1 || strike===3) ? .04 : 0;
+  return {offset:Math.min(.98,offset+swing),strength:strike===0 ? 1 : strike%2 ? .55 : .78};
+}
+function instrumentStrikeLength(voice,count,interval){
+  if(count>=5)return (1+(count-5)/8)*interval;
+  return voice.partials && count>1 ? Math.min(voice.length,interval/count*.86) : voice.length;
+}
+function instrumentStrike(voice,beat,strike){
+  const kick=voice.sample==="kick";
+  return {
+    sample:kick && strike ? (strike%2?"hat":"snare") : voice.sample,
+    gain:kick ? (strike?.22:.47) : voice.gain,
+    pitch:voice.pitches?.[(beat+strike)%voice.pitches.length]
+  };
+}
+function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
   const voice = instruments[index];
   if (!volumeLevels[index]) return;
   mixRoute(index);
@@ -3476,18 +3505,25 @@ function hit(index, beat, time, strength = 1, entry = null) {
   }
   if(voice.phrase){
     [...voice.phrase[beat]].forEach((letter,slot)=>{
-      if(letter==="." || (entry!==null && time+slot*beatLength/4<entry)) return;
+      const onset=time+grooveSlots[slot]*beatLength;
+      if(letter==="." || (entry!==null && onset<entry)) return;
       const sound=catalog[syllables[letter]];
-      queueBar(index,time+slot*beatLength/4,sound);
-      sampleHit(sound.sample,time+slot*beatLength/4,sound.gain*(slot%2?.74:1),sound.length,undefined,routes.get(index));
+      const [sample,gain,length]=loopSounds[letter]??[sound.sample,sound.gain*.68,sound.length];
+      const secondBar=Math.floor(scheduledBeatNumber/beatCount)%2===1;
+      const pitch=letter==="L"?(secondBar?[36,43,41,43]:[36,43,36,43])[beat]
+        :letter==="D"?[60,67,64,72][beat]:undefined;
+      const accent=[1,.42,.73,secondBar?.68:.53][slot];
+      queueBar(index,onset,sound);
+      sampleHit(sample,onset,gain*accent,length,pitch,routes.get(index));
     });
     return;
   }
-  const duration = count>=5 ? (1+(count-5)/8)*60/Number(tempo.value) : voice.partials && count>1 ? Math.min(voice.length,beatLength/count*.86) : voice.length;
+  const duration=instrumentStrikeLength(voice,count,beatLength);
   const key=index+":"+beat;
   if(Math.abs(time-(liveStrikes.get(key)??-Infinity))<overlapWindow)return;
   queueBar(index,time);
-  const cancel=sampleHit(voice.sample, time, voice.gain * strength, duration, voice.pitches?.[0], routes.get(index),true,count>=5);
+  const {sample,gain,pitch}=instrumentStrike(voice,beat,strike);
+  const cancel=sampleHit(sample, time, gain*strength, duration, pitch, routes.get(index),true,count>=5);
   loopStrikes.set(key,{time,cancel});
 
 }
@@ -3503,10 +3539,8 @@ function playSubdivisions(index, beat, start, count) {
     return;
   }
   for (let strike = 0; strike < (count>=5?1:count); strike++) {
-    const offset=tapPatterns.get(index+":"+beat)?.[strike] ?? strike/count;
-    const time=start+offset*beatLength;
-    const strength = (count === 1 || count>=5) ? 1 : strike === count - 1 ? .90 : .67;
-    hit(index, beat, time, strength);
+    const {offset,strength}=grooveStrikeTiming(index,beat,count,strike);
+    hit(index,beat,start+offset*beatLength,strength,null,strike);
   }
 }
 
@@ -3543,8 +3577,11 @@ function schedule() {
     const scheduled = {beat,ordinal:scheduledBeatNumber,start:nextBeat,length:beatLength};
     if(basic){
       const beatBus=mixRoute(-1);
-      sampleHit(beat % 2 ? "snare" : "kick",nextBeat,beat % 2 ? .135 : .20,.18,undefined,beatBus);
-      sampleHit("hat",nextBeat+beatLength/2,.065,.065,undefined,beatBus,false);
+      if(beat===0 || beat===2)sampleHit("kick",nextBeat,beat===0?.22:.16,.18,undefined,beatBus);
+      else sampleHit("snare",nextBeat+beatLength*.022,beat===1?.15:.17,.16,undefined,beatBus);
+      sampleHit("hat",nextBeat+beatLength*.53,beat%2?.072:.045,.062,undefined,beatBus,false);
+      if(beat===2 && Math.floor(scheduledBeatNumber/beatCount)%2===1)
+        sampleHit("kick",nextBeat+beatLength*.79,.105,.14,undefined,beatBus);
     }
     if(beat===0){
       const selected=instruments.findIndex((v,i)=>v.melody && hits[i].some(Boolean));
@@ -3732,7 +3769,8 @@ async function strikeKey(row,beat){
     const coincides=scheduled && Math.abs(scheduled.time-now)<overlapWindow;
     if(coincides && scheduled.time>now)scheduled.cancel();
     if(!coincides || scheduled.time>now){
-      sampleHit(voice.sample,now,voice.gain*volumeLevels[row]/100,voice.length,voice.pitches?.[0],master||context.destination);
+      const {sample,gain,pitch}=instrumentStrike(voice,beat,draftCount>=5?0:draftCount-1);
+      sampleHit(sample,now,gain*volumeLevels[row]/100,voice.length,pitch,master||context.destination);
       queueBar(row,now);
     }
     loopStrikes.delete(key);
@@ -4284,9 +4322,10 @@ function paintGardenFlower(g, x, y, size, shape, [petal, center]) {
   }
   g.restore();
 }
-function paintLiveFlowers(g, span, floor, count, energy, clock, inputPulse) {
+const wideFlowerColumns=[7,1,13,4,10,0,14,6,8,2,12,5,9,3,11];
+function paintLiveFlowers(g, span, floor, count, energy, clock, inputPulse, wideStage = false) {
   const visible = Math.min(60, count);
-  const width = Math.min(790, span * 1.78);
+  const width = span * (wideStage ? 1.92 : 1.78);
   const scatter = i => (i * .61803398875 + .31) % 1;
   const highlight = inputPulse && inputPulse.age < .38
     ? count <= 60 ? visible - 1 : (inputPulse.row * 11 + inputPulse.at * 7) % visible
@@ -4300,8 +4339,8 @@ function paintLiveFlowers(g, span, floor, count, energy, clock, inputPulse) {
   for (let i=0; i<visible; i++) {
     // Every flower has a reserved place on four staggered rows.
     const slot = (i * 17 + 7) % 60;
-    const col = slot % 15;
-    const row = Math.floor(slot / 15);
+    const col = wideStage ? wideFlowerColumns[i % 15] : slot % 15;
+    const row = wideStage ? (i % 15 + Math.floor(i / 15)) % 4 : Math.floor(slot / 15);
     const x = 300 + (col - 7) * width / 15 + (row % 2 ? width / 60 : -width / 60)
       + (scatter(i+6)-.5)*3;
     const y = floor - 17 - row * 20 + (scatter(i+14)-.5)*2.4;
@@ -4332,7 +4371,7 @@ function paintLiveFlowers(g, span, floor, count, energy, clock, inputPulse) {
   }
 }
 
-function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = Infinity, exportLayout = false, inputPulse = null) {
+function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = Infinity, exportLayout = false, inputPulse = null, wideStage = false) {
   if (!density.notes && !Number.isFinite(baseAge)) return;
   const scatter = i => ((i * .61803398875 + .31) % 1);
   const attacks = [];
@@ -4382,7 +4421,7 @@ function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = In
       bloom(tipX,tipY,i,i);
     }
   } else if (density.notes) {
-    paintLiveFlowers(g,span,floor,density.notes,energy,clock,inputPulse);
+    paintLiveFlowers(g,span,floor,density.notes,energy,clock,inputPulse,wideStage);
   }
   for (const [index,{row,age}] of attacks.slice(0,Math.min(4,1+Math.floor(density.voices / 2))).entries()) {
     const side = index % 2 ? 1 : -1;
@@ -4432,7 +4471,7 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
   const nodes=sparks.map(n=>({...n,a:T*n.at/beatCount-PI/2,r: .38+.47*(rows.indexOf(n.row)+1)/rows.length}));
   const events=nodes.slice();
   loops.forEach((row,j)=>instruments[row].phrase.forEach((part,b)=>[...part].forEach((ch,k)=>{
-    if(ch!==".")events.push({row,at:b+k/4,a:j*2.4+b,r:.72,natureVoice:catalog[syllables[ch]]});
+    if(ch!==".")events.push({row,at:b+(instruments[row].melody?k/4:grooveSlots[k]),a:j*2.4+b,r:.72,natureVoice:catalog[syllables[ch]]});
   })));
   // A visible but unplayed instrument does not add growth.
   const gardenDensity = {
@@ -4900,7 +4939,8 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
     const gardenClock = introPlaying ? introPosition * introLength : rabbitTime;
     const latestInput = main && moving ? wavePanel.inputBlooms?.at(-1) : null;
     const inputPulse = latestInput ? {row:latestInput.row, at:latestInput.at, age:Math.max(0,ms-latestInput.time)/1000} : null;
-    paintGardenAccents(g, moving ? levels : new Map(), span, floor, gardenDensity, gardenClock, moving ? baseAge : Infinity, !main, inputPulse);
+    const wideStage = main && light.clientWidth >= 430 && sideRoom > 0;
+    paintGardenAccents(g, moving ? levels : new Map(), span, floor, gardenDensity, gardenClock, moving ? baseAge : Infinity, !main, inputPulse, wideStage);
     const singleCast=true;
     const planeOn=!singleCast && running && flightPair.every(row=>row!==undefined && volumeLevels[row] && (freeze || !waitingLoops.has(row)));
     const backbeat=loops.find(row=>instruments[row].label==="Backbeat");
@@ -5189,7 +5229,11 @@ function openHash() {
       if(restoredMelody)continue;
       restoredMelody=true;
     }
-    hits[index].splice(0,beatCount,...rhythm);
+    const phrase=instruments[index].phrase;
+    const restoredRhythm=phrase && rhythm.some(Boolean)
+      ? phrase.map(part=>part.replaceAll(".","").length)
+      : rhythm;
+    hits[index].splice(0,beatCount,...restoredRhythm);
     volumeLevels[index]=volume;
   }
   try{
