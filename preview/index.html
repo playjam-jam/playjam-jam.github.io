@@ -2115,40 +2115,45 @@ function track(src,nodes){A.voices.add(src);src.onended=()=>{A.voices.delete(src
 
 let beatBus=null;
 function beatOut(){const c=A.ctx;if(beatBus&&beatBus.context===c)return beatBus;beatBus=c.createGain();const ws=c.createWaveShaper(),lp=c.createBiquadFilter(),curve=new Float32Array(1025);
- for(let i=0;i<curve.length;i++){const x=i*2/1024-1;curve[i]=Math.tanh(x*3.2)/Math.tanh(3.2);}ws.curve=curve;ws.oversample='2x';lp.type='lowpass';lp.frequency.value=9500;
+ for(let i=0;i<curve.length;i++){const x=i*2/1024-1;curve[i]=Math.tanh(x*1.65)/Math.tanh(1.65);}ws.curve=curve;ws.oversample='2x';lp.type='lowpass';lp.frequency.value=6100;
  beatBus.connect(ws);ws.connect(lp);lp.connect(A.master);return beatBus;}
 function env(g,t,peak,attack,len){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+len);}
 function burst(t,{type='bandpass',freq=2000,q=1,peak=.1,attack=.002,len=.08,to=null}){const c=A.ctx,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=noise(c);f.type=type;f.frequency.setValueAtTime(freq,t);if(to)f.frequency.exponentialRampToValueAtTime(to,t+len);f.Q.value=q;env(g,t,peak,attack,len);src.connect(f);f.connect(g);g.connect(beatOut());track(src,[src,f,g]);src.start(t,Math.random()*.4);src.stop(t+len+.02);}
 function tone(t,{type='sine',from,to=from,peak=.2,attack=.003,len=.12}){const c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(from,t);if(to!==from)o.frequency.exponentialRampToValueAtTime(to,t+len*.7);env(g,t,peak,attack,len);o.connect(g);g.connect(beatOut());track(o,[o,g]);o.start(t);o.stop(t+len+.02);}
 // "북" (B kick): lip pop + fast falling low thump.
-const vocalKick=(t,v)=>{tone(t,{from:120,to:48,peak:.55*v,attack:.002,len:.2});burst(t,{type:'lowpass',freq:650,q:.8,peak:.16*v,attack:.001,len:.03});tone(t,{type:'square',from:75,to:55,peak:.05*v,attack:.001,len:.03});};
+const vocalKick=(t,v)=>{tone(t,{from:120,to:48,peak:.55*v,attack:.002,len:.2});burst(t,{type:'lowpass',freq:650,q:.8,peak:.16*v,attack:.001,len:.03});};
 // "박" (Pk snare): small 'p' pop + snappy air burst + short body.
-const vocalSnare=(t,v)=>{burst(t,{type:'lowpass',freq:900,peak:.08*v,attack:.001,len:.015});burst(t,{freq:2600,q:.7,peak:.3*v,attack:.002,len:.11,to:1700});tone(t,{type:'triangle',from:330,to:210,peak:.07*v,len:.05});};
+const vocalSnare=(t,v)=>{burst(t,{type:'lowpass',freq:900,peak:.08*v,attack:.001,len:.015});burst(t+.004,{freq:1950,q:.66,peak:.36*v,attack:.002,len:.105,to:1080});tone(t,{from:205,to:105,peak:.09*v,len:.061});};
 // "치" (ch): sharp fricative.
-const vocalCh=(t,v)=>burst(t,{freq:4800,q:1.2,peak:.18*v,attack:.004,len:.09,to:3600});
-const tongueClick=(t,v)=>{tone(t,{from:2300,to:1500,peak:.09*v,attack:.001,len:.03});burst(t,{type:'highpass',freq:3000,peak:.04*v,len:.02});}; // "t"
+const vocalCh=(t,v)=>burst(t,{freq:3250,q:.86,peak:.25*v,attack:.007,len:.12,to:2180});
+const tongueClick=(t,v)=>{
+  burst(t,{freq:980,q:.8,peak:.27*v,attack:.003,len:.04,to:550});
+  burst(t+.004,{freq:2350,q:.74,peak:.12*v,attack:.004,len:.052,to:1420});
+};
 // "츠" (ts hat): short bright hiss.
-const vocalHat=(t,v)=>burst(t,{type:'highpass',freq:7200,q:.7,peak:.12*v,attack:.002,len:.05});
-// Formant voice: two detuned saws through vowel-shaped bandpass filters.
+const vocalHat=(t,v)=>burst(t,{freq:3650,q:.65,peak:.20*v,attack:.004,len:.062,to:2600});
+// Short voiced sounds shaped with broad vowel formants.
 // Short sung syllables ("밥/둡"): consonant onset, quick fade; glide>1 starts sharp and drops (vocal bass "붐").
-function vowel(f,t,v,d,formants,peak,glide=1,maxLen=.18,onset=1400){burst(t,{type:'lowpass',freq:onset,peak:.035*v,attack:.001,len:.022});const c=A.ctx,len=Math.max(.11,Math.min(maxLen,d+.03)),g=c.createGain(),oscs=[1,1.006].map(k=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*k*glide,t);if(glide!==1)o.frequency.exponentialRampToValueAtTime(f*k,t+.06);return o;}),lfo=c.createOscillator(),depth=c.createGain();
+function vowel(f,t,v,d,formants,peak,glide=1,maxLen=.18,onset=1400){burst(t,{type:'lowpass',freq:onset,peak:.035*v,attack:.001,len:.022});const c=A.ctx,len=Math.max(.11,Math.min(maxLen,d+.03)),g=c.createGain(),oscs=[1,1.006].map(k=>{const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(f*k*glide,t);if(glide!==1)o.frequency.exponentialRampToValueAtTime(f*k,t+.06);return o;}),lfo=c.createOscillator(),depth=c.createGain();
  lfo.frequency.value=5.2;depth.gain.value=f*.008;lfo.connect(depth);oscs.forEach(o=>depth.connect(o.frequency));
  const nodes=[g,lfo,depth,...oscs];for(const [fq,q,amp] of formants){const bp=c.createBiquadFilter(),fg=c.createGain();bp.type='bandpass';bp.frequency.value=fq;bp.Q.value=q;fg.gain.value=amp;oscs.forEach(o=>o.connect(bp));bp.connect(fg);fg.connect(g);nodes.push(bp,fg);}
  g.gain.setValueAtTime(0,t+.012);g.gain.linearRampToValueAtTime(peak*v,t+.026);g.gain.exponentialRampToValueAtTime(peak*v*.3,t+len*.65);g.gain.linearRampToValueAtTime(0,t+len);g.connect(beatOut());
  track(oscs[0],nodes);[oscs[1],lfo].forEach(o=>{A.voices.add(o);o.onended=()=>A.voices.delete(o);});[...oscs,lfo].forEach(o=>{o.start(t);o.stop(t+len+.01);});}
 const beatVoices={
- // Mouth "톡": a short pitched tongue/cheek pop instead of a sustained whistle, so key 2 keeps its notes
- // but reads as rhythm (the whistle made the beat sound like a melody).
- 1:(f,t,v)=>{const c=A.ctx,o=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain(),len=.085,p=f*2;
-  o.type='triangle';o.frequency.setValueAtTime(p*1.35,t);o.frequency.exponentialRampToValueAtTime(p,t+.018);bp.type='bandpass';bp.frequency.value=Math.min(3000,p*1.6);bp.Q.value=1.4;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075*v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(bp);bp.connect(g);g.connect(beatOut());
-  track(o,[o,bp,g]);o.start(t);o.stop(t+len+.02);
-  burst(t,{type:'bandpass',freq:Math.min(4000,p*2.2),q:2,peak:.03*v,attack:.001,len:.012});},
- 2:(f,t,v,d)=>vowel(f,t,v,d,[[280,4,1],[620,6,.45],[2200,9,.08]],.25,1.25,.24,500),   // vocal bass "붐": lips buzzing an 'oo', dropping into the note
- 3:(f,t,v,d)=>vowel(f,t,v,d,[[800,7,1],[1200,8,.7],[2600,10,.25]],.2),    // "밥" chorus syllable
- 4:(f,t,v,d)=>vowel(f,t,v,d,[[350,6,1],[700,7,.6],[2400,10,.15]],.2),     // "둡" vocal syllable
- 5:(f,t,v,d)=>{const len=Math.max(.14,Math.min(.22,d+.06));burst(t,{freq:700,q:2.5,peak:.5*v,attack:.004,len,to:2600});          // scratch "wika"
-  const c=A.ctx,o=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*2,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+len);bp.type='bandpass';bp.frequency.value=1400;bp.Q.value=2;env(g,t,.22*v,.004,len);o.connect(bp);bp.connect(g);g.connect(beatOut());track(o,[o,bp,g]);o.start(t);o.stop(t+len+.02);}
+  1:(f,t,v)=>{
+    tone(t,{from:185,to:92,peak:.13*v,attack:.005,len:.054});
+    burst(t+.003,{freq:1450,q:.83,peak:.19*v,attack:.004,len:.062,to:790});
+  },
+  2:(f,t,v,d)=>vowel(f,t,v,d,[[240,1.6,1],[520,2.2,.42],[980,2.7,.12]],.43,1.16,.24,440),
+  3:(f,t,v,d)=>vowel(f,t,v,d,[[570,2.2,1],[790,2.5,.62],[1500,3,.15]],.46,1,.22,800),
+  4:(f,t,v,d)=>{
+    tone(t,{from:f*1.22,to:f,peak:.19*v,attack:.011,len:.15});
+    vowel(f,t,v,d,[[310,2,1],[680,2.7,.6],[1300,3,.1]],.34,1.04,.23,610);
+  },
+  5:(f,t,v)=>{
+    burst(t,{freq:740,q:1.18,peak:.28*v,attack:.008,len:.11,to:1920});
+    burst(t+.048,{freq:1680,q:1,peak:.18*v,attack:.007,len:.115,to:610});
+  }
 };
 
 
@@ -2195,20 +2200,20 @@ function addTone(label,color,partials,decay,length,pitches) {
   instruments.push({label,color,sample,partials,decay,length,pitches,gain:.14});
 }
 addTone("Chord","#AD9FFF",[[1,1],[1.26,.8],[1.498,.7],[2.004,.32]],.55,1.18,[48]);
-addTone("Bell","#62FCEC",[[1,1],[2.01,.4],[4.02,.16]],3,.58,[72,67,64,67,69,67,64,72]);
-addTone("Pluck","#FFAB67",[[1,1],[2,.55],[3,.24],[5,.15]],7,.32,[60,67,64,67,62,64,67,60]);
-addTone("Organ","#F892FF",[[1,1],[2,.64],[3,.28],[4.01,.18]],.7,.62,[55,60,64,60,55,62,64,60]);
+addTone("Bell","#62FCEC",[[1,1],[2.01,.25],[2.76,.06]],4.3,.42,[60,55,57,55,60,57,55,59]);
+addTone("Pluck","#FFAB67",[[1,1],[2,.3],[3,.11]],7,.28,[55,60,57,60,53,57,60,55]);
+addTone("Organ","#F892FF",[[1,1],[2,.34],[3,.13]],1.2,.54,[48,55,60,55,48,53,60,55]);
 const waitingLoops=new Set();
 const syllables={B:6,P:7,C:8,T:9,K:10,L:12,D:14,W:15};
 for(const [label,color,score] of [
- ["Bounce","#FF689D","B... ...B ..B. ...B"],
+ ["Bounce","#FF689D","...B ..B. ...B ..B."],
  ["Low End","#9E93FF","L... ..L. L..L ...."],
  ["Scratch","#54E5DB","..W. K..K W.TW C.K."]
 ]) instruments.push({label,color,phrase:score.split(" ")});
 for(const [label,color,score] of [
  ["Hi-Hat","#6deaff","..T. .TT. ..T. .T.T"],
  ["Click","#f5bd75","K..K .... ..K. K.K."],
- ["Backbeat","#ff8cac",".... P... ...P P..."],
+ ["Backbeat","#ff8cac","...P .... ...P ..P."],
  ["Doop","#c29dff","...D ..D. .... ..D."],
  ["Shuffle","#71edba",".T.T C..T .T.T C..T"],
  ["Offbeat","#ffa883","..C. ..K. ..C. ..K."],
@@ -2256,13 +2261,14 @@ melodies.forEach((bars,index)=>{
 const catalog = instruments.slice();
 const grooveSlots=[0,.29,.51,.79];
 const loopSounds={
-  B:["kick",.21,.19], P:["snare",.19,.17], T:["hat",.10,.065],
-  L:[catalog[2].sample,.54,.26], D:[catalog[3].sample,.38,.16]
+  B:["bb-kick",.34,.18], P:["bb-snare",.35,.15], T:["bb-hat",.23,.065],
+  K:["bb-click",.22,.08], W:["bb-5",.27,.19],
+  L:[catalog[2].sample,.51,.26], D:["bb-4",.39,.18]
 };
 const melodySounds=[
-  [catalog[1].sample,0,.47], [catalog[3].sample,0,.47],
-  [catalog[4].sample,0,.39], [catalog[2].sample,-24,.55],
-  [catalog[melodicStart+1].sample,0,.26]
+  [catalog[1].sample,-12,.39], [catalog[3].sample,-12,.39],
+  ["bb-3",-12,.46], [catalog[2].sample,-24,.50],
+  [catalog[melodicStart+1].sample,-7,.19]
 ];
 function playLeadBeat(voice,bar,beat,start,seconds,bus,entry=null,row=null){
   const [sample,transpose,gain]=melodySounds[Number(voice.label.at(-1))-1];
@@ -2284,7 +2290,7 @@ function prepareTones() {
       const t=i/context.sampleRate;
       let value=0;
       for(const [ratio,gain] of voice.partials) value+=gain*Math.sin(2*Math.PI*261.626*ratio*t);
-      data[i]=value/weight*Math.exp(-voice.decay*t)*Math.min(1,t/(voice.decay<1?.045:.005));
+      data[i]=value/weight*Math.exp(-voice.decay*t)*Math.min(1,t/(voice.decay<2?.038:.013));
     }
     buffers.set(voice.sample,buffer);
   }
@@ -3342,18 +3348,22 @@ function render() {
 
 }
 
-async function playStartChime(){
-  context ??= new (window.AudioContext || window.webkitAudioContext)();
-  await Promise.race([context.resume(),new Promise(resolve=>setTimeout(resolve,200))]);
-  if(context.state!=="running")return;
-  for(const [delay,hz] of [[0,659.25],[.14,987.77]]){
-    const t=context.currentTime+delay,osc=context.createOscillator(),gain=context.createGain();
-    osc.frequency.value=hz;
-    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.07,t+.006);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
-    osc.connect(gain).connect(context.destination);osc.start(t);osc.stop(t+.15);
-    osc.onended=()=>{osc.disconnect();gain.disconnect()};
-  }
+const sampleToneCutoffs={
+  [catalog[1].sample]:2100, [catalog[2].sample]:930, [catalog[3].sample]:2450,
+  [catalog[4].sample]:1880, [catalog[5].sample]:1770
+};
+async function softenRecordedSample(buffer,cutoff){
+  if(!cutoff)return buffer;
+  const OfflineEngine=window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const offline=new OfflineEngine(buffer.numberOfChannels,buffer.length,buffer.sampleRate);
+  const voice=offline.createBufferSource(),filter=offline.createBiquadFilter();
+  voice.buffer=buffer;
+  filter.type="lowpass";
+  filter.frequency.value=cutoff;
+  filter.Q.value=-4;
+  voice.connect(filter).connect(offline.destination);
+  voice.start();
+  return offline.startRendering();
 }
 async function audioReady() {
   if (!context) {
@@ -3366,7 +3376,8 @@ async function audioReady() {
     loading = Promise.all(Object.entries(samples).map(async ([name, sample]) => {
       const binary = atob(sample.data.split(",")[1]);
       const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
-      buffers.set(name, await context.decodeAudioData(bytes.buffer));
+      const buffer=await context.decodeAudioData(bytes.buffer);
+      buffers.set(name,await softenRecordedSample(buffer,sampleToneCutoffs[name]));
     }).concat(catalog.filter(voice=>voice.beatbox).map(async voice=>{
       buffers.set(voice.sample,await renderJamBeatbox(voice.beatbox));
     }))).catch(error => { loading = undefined; throw error; });
@@ -3489,8 +3500,9 @@ function instrumentStrikeLength(voice,count,interval){
 function instrumentStrike(voice,beat,strike){
   const kick=voice.sample==="kick";
   return {
-    sample:kick && strike ? (strike%2?"hat":"snare") : voice.sample,
-    gain:kick ? (strike?.22:.47) : voice.gain,
+    sample:kick ? (strike ? (strike%2?"bb-hat":"bb-snare") : "bb-kick")
+      : voice.sample==="hat" ? "bb-hat" : voice.sample,
+    gain:kick ? (strike?.36:.50) : voice.sample==="hat"?.27:voice.gain,
     pitch:voice.pitches?.[(beat+strike)%voice.pitches.length]
   };
 }
@@ -3511,7 +3523,7 @@ function hit(index, beat, time, strength = 1, entry = null, strike = 0) {
       const [sample,gain,length]=loopSounds[letter]??[sound.sample,sound.gain*.68,sound.length];
       const secondBar=Math.floor(scheduledBeatNumber/beatCount)%2===1;
       const pitch=letter==="L"?(secondBar?[36,43,41,43]:[36,43,36,43])[beat]
-        :letter==="D"?[60,67,64,72][beat]:undefined;
+        :letter==="D"?[55,60,57,62][beat]:undefined;
       const accent=[1,.42,.73,secondBar?.68:.53][slot];
       queueBar(index,onset,sound);
       sampleHit(sample,onset,gain*accent,length,pitch,routes.get(index));
@@ -3577,11 +3589,11 @@ function schedule() {
     const scheduled = {beat,ordinal:scheduledBeatNumber,start:nextBeat,length:beatLength};
     if(basic){
       const beatBus=mixRoute(-1);
-      if(beat===0 || beat===2)sampleHit("kick",nextBeat,beat===0?.22:.16,.18,undefined,beatBus);
-      else sampleHit("snare",nextBeat+beatLength*.022,beat===1?.15:.17,.16,undefined,beatBus);
-      sampleHit("hat",nextBeat+beatLength*.53,beat%2?.072:.045,.062,undefined,beatBus,false);
+      if(beat===0 || beat===2)sampleHit("bb-kick",nextBeat,beat===0?.40:.30,.18,undefined,beatBus);
+      else sampleHit("bb-snare",nextBeat+beatLength*.022,beat===1?.30:.36,.16,undefined,beatBus);
+      sampleHit("bb-hat",nextBeat+beatLength*.53,beat%2?.18:.11,.064,undefined,beatBus,false);
       if(beat===2 && Math.floor(scheduledBeatNumber/beatCount)%2===1)
-        sampleHit("kick",nextBeat+beatLength*.79,.105,.14,undefined,beatBus);
+        sampleHit("bb-kick",nextBeat+beatLength*.79,.17,.14,undefined,beatBus);
     }
     if(beat===0){
       const selected=instruments.findIndex((v,i)=>v.melody && hits[i].some(Boolean));
