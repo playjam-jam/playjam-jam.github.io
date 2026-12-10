@@ -1209,7 +1209,7 @@ body.jam-design #editor .rhythm-tip { font: 400 12px/1.6 Pretendard,sans-serif; 
 body.jam-design.studio #editor footer.dock { background: var(--ink); border-top-color: var(--line); }
 body.jam-design #editor footer.dock #transport { width: 48px; background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .jam-design #transport svg { width: 20px; height: 20px; }
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   body.studio.jam-design main,
   body.studio.jam-design main:has(#editor:not([hidden])) {
     padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
@@ -1318,7 +1318,7 @@ body.jam-design #editor #instrument-bank button.phrase-row[aria-pressed=true],
 body.jam-design #editor #instrument-bank button.phrase-row.sounding {
   border-color:var(--tone); background:color-mix(in srgb,var(--tone) 14%,#111114);
 }
-@media (max-width:900px) {
+@media (max-width: 1040px) {
   .jam-design.studio #editor .stage-board {
     grid-column:1; grid-row:1; grid-template-columns:minmax(0,1fr) 90px; gap:6px;
   }
@@ -1340,7 +1340,7 @@ body.studio.jam-design #editor footer.dock {
 }
 .jam-design.studio #editor .wave-panel #live-staff { background-color:#000; }
 .jam-design .stage-readouts figure { background:#000; }
-@media (min-width:901px) and (max-height:780px) {
+@media (min-width: 1041px) and (max-height:780px) {
   body.jam-design #editor #rack #grid { --row-control: 40px; }
   body.jam-design #editor #rack #grid :is(button.cell,.audition) { min-height: 36px; }
 }
@@ -1355,10 +1355,10 @@ body.studio.jam-design #editor button#instrument-toggle {
   display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
 }
 .jam-design #band-size { color:#bbb; font-variant-numeric:tabular-nums; }
-@media (min-width:901px) {
+@media (min-width: 1041px) {
   .jam-design.studio #editor .jam-layout { grid-template-rows:auto; }
 }
-@media (max-width:900px) {
+@media (max-width: 1040px) {
   .jam-design .stage-readouts canvas {
     inset:4px; width:calc(100% - 8px); height:calc(100% - 8px);
   }
@@ -1405,6 +1405,49 @@ body.jam-design #result :is(#share-box,#result-status) { margin:0; }
 @media(max-width:620px) {
   body.jam-design #result:not([hidden]) { grid-template-columns:minmax(0,1fr); gap:16px; margin-top:12px; }
   body.jam-design #result #result-card { width:min(90%,268px,42dvh); }
+}
+</style><style>
+
+body.jam-design #editor #rack #grid {
+  --instrument-column: max-content;
+}
+body.jam-design #editor #rack #grid .row-label > .audition {
+  width:100%; min-width:0; justify-content:center;
+  gap:6px; padding-inline:8px; text-align:center;
+}
+body.jam-design #editor #rack #grid .row-label .voice-name {
+  display:block; width:auto; min-width:0; overflow:visible;
+  white-space:nowrap; text-overflow:clip;
+}
+body.studio.jam-design #editor :is(.library,.instrument-library) :is(#bank,#instrument-bank) {
+  grid-template-columns:repeat(auto-fit,minmax(max(64px,calc((100% - 16px) / 5)),1fr));
+  grid-template-rows:auto;
+  grid-auto-flow:row;
+  grid-auto-columns:auto;
+  gap:4px;
+  overflow:visible;
+}
+body.jam-design #editor :is(#bank,#instrument-bank) > div {
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  justify-items:stretch;
+  gap:0;
+}
+body.jam-design #editor #instrument-bank button.phrase-row {
+  height:auto; min-height:58px; padding:8px 4px;
+  text-align:center;
+}
+body.jam-design #editor #instrument-bank .instrument-name {
+  display:block; max-width:100%; text-align:center; overflow-wrap:anywhere;
+}
+body.jam-design #editor #bank button.phrase-row {
+  display:flex; align-items:center; justify-content:center;
+  padding:4px; white-space:normal; overflow-wrap:anywhere; text-align:center;
+}
+@media (max-width:1040px) {
+  body.jam-design #editor #rack #grid .row-label > .audition {
+    gap:4px; padding-inline:6px;
+  }
 }
 </style></head>
 <body class="studio jam-design"><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
@@ -2323,7 +2366,10 @@ catalog.forEach((voice,source)=>{
   button.className="phrase-row";
   const glyph = voicePictogram(voice);
   if (glyph) button.append(glyph);
-  button.append(document.createTextNode(rowName(voice)));
+  const caption = document.createElement("span");
+  caption.className = "instrument-name";
+  caption.textContent = rowName(voice);
+  button.append(caption);
   button.style.setProperty("--tone",sourceColor(voice));
   button.onclick=()=>{
     previewVoices([source],button);
