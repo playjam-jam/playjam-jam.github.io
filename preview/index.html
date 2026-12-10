@@ -1638,6 +1638,47 @@ body.studio.jam-design #editor .band-edit button#instrument-toggle {
 body.studio.jam-design #editor .band-edit #band-size {
   margin-inline-start:2px; color:#b9b5bf; font-weight:400;
 }
+</style><style>
+:root {
+  --jam-sticky-top:env(safe-area-inset-top,0px);
+  --jam-dock-clearance:calc(72px + env(safe-area-inset-bottom,0px));
+  --jam-mobile-stage:clamp(140px, 30svh, 254px);
+}
+html:has(body.jam-design #editor:not([hidden])) {
+  scroll-padding-bottom:var(--jam-dock-clearance);
+}
+body.studio.jam-design #editor .stage-board {
+  position:sticky;
+  top:var(--jam-sticky-top);
+  align-self:start;
+  z-index:14;
+  background:#000;
+}
+body.studio.jam-design #editor .stage-board .wave-panel {
+  position:relative;
+  top:auto;
+}
+body.studio.jam-design #editor .band-edit {
+  margin:0 0 8px;
+}
+body.studio.jam-design #editor .band-edit button#instrument-toggle,
+body.studio.jam-design #editor #grid :is(.cell,.row-label) {
+  scroll-margin-block:4px;
+}
+@media(max-width:1040px){
+  html:has(body.jam-design #editor:not([hidden])) {
+    scroll-padding-top:calc(var(--jam-sticky-top) + var(--jam-mobile-stage) + 8px);
+  }
+  body.studio.jam-design #editor .stage-board .wave-panel {
+    height:var(--jam-mobile-stage) !important;
+  }
+}
+@media(max-height:520px) {
+  :root { --jam-mobile-stage:min(38svh,178px); }
+  body.studio.jam-design #editor .stage-board .wave-panel {
+    min-height:0;
+  }
+}
 </style></head>
 <body class="studio jam-design"><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1771,16 +1812,17 @@ entryTimer = setTimeout(dismissEntry, reducedEntryMotion.matches ? 600 : Math.ma
 <div id="jump"><button id="baseBeat" role="switch" aria-checked="true" aria-label="기본 비트">기본 비트 <span class="switch-track" aria-hidden="true"></span><span class="switch-state" aria-hidden="true">ON</span></button><div id="animals"><button id="animal-toggle" type="button" aria-expanded="false" aria-controls="animal-options" aria-label="캐릭터 선택 · 토끼"></button><div id="animal-options" role="group" aria-label="캐릭터 선택" hidden></div></div><button id="clear" disabled>전체 초기화</button><details class="jam-help"><summary><span aria-hidden="true">?</span>도움말</summary><div class="help-body"><dl>
 <dt>음 넣기</dt><dd>빈 칸 누르기</dd>
 <dt>같은 칸 누르기</dt><dd>한 박에 최대 4타. 다섯 번째로 누르면 그 칸이 비워져요.</dd>
-<dt>악기 교체</dt><dd>악기 목록 아래의 악기 조합 편집을 열어요. 7개를 채웠다면 기존 악기를 먼저 해제해요.</dd>
+<dt>악기 교체</dt><dd>악기 목록 위의 악기 조합 편집을 열어요. 7개를 채웠다면 기존 악기를 먼저 해제해요.</dd>
 <dt>악기 삭제</dt><dd>악기 조합에서 선택 해제 후 적용</dd>
 <dt>루프 켜고 끄기</dt><dd>루프 이름 누르기</dd>
 <dt class="keyboard-only">키보드 연주</dt><dd class="keyboard-only">A S D F로 1~4박 입력<br>↑ ↓로 악기 이동<br>스페이스바로 재생·일시정지</dd>
 </dl></div></details></div>
 
 <section class="library" aria-labelledby="bank-heading"><h2 class="bank-heading" id="bank-heading">루프 · 멜로디</h2><div id="bank" role="group" aria-label="루프"></div></section>
+<div class="band-edit"><button class="bank-open" type="button" id="instrument-toggle" aria-haspopup="dialog" aria-controls="instrument-panel">악기 조합 편집 <span id="band-size">7/7</span></button></div>
 <div id="rack"><div id="grid" class="grid" aria-label="악기별 박자 선택"></div>
 </div>
-<div class="band-edit"><button class="bank-open" type="button" id="instrument-toggle" aria-haspopup="dialog" aria-controls="instrument-panel">악기 조합 편집 <span id="band-size">7/7</span></button></div>
+
   </div>
 </div>
 <dialog id="instrument-panel" class="instrument-library" aria-labelledby="instrument-toggle"><div id="instrument-bank" role="group" aria-labelledby="instrument-toggle"></div><form method="dialog" class="composition-footer"><span id="composition-count" role="img"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><button type="button" id="preview-combination" aria-label="조합 미리 듣기" aria-pressed="false"><span aria-hidden="true">▶</span></button><button type="button" id="apply-instruments" disabled>조합 적용</button><button aria-label="악기 선택창 닫기">닫기</button></form></dialog>
