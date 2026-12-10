@@ -3519,6 +3519,62 @@ function drawStagePanels(now, levels, phase, animate) {
   ap.fillRect((phase / 4) * ac.width, 0, 1, ac.height);
 }
 
+const gardenFlowerColors = [
+  ["#ff79b9","#ffd99a"], ["#ffe27b","#e29146"], ["#a9a0ff","#ffebad"],
+  ["#7fddff","#e9fbff"], ["#ff927f","#fff1b8"], ["#fcf5ff","#ffce55"],
+  ["#95ebc2","#fff1bf"], ["#d996ff","#fff0b8"]
+];
+function paintGardenFlower(g, x, y, size, shape, [petal, center]) {
+  g.save();
+  g.translate(x,y);
+  g.scale(size,size);
+  g.fillStyle = petal;
+  if (shape === 1) {
+    // A closed cup with three clear tips.
+    g.beginPath();
+    g.moveTo(-1.55,-1.36);
+    g.lineTo(-.67,-.65);
+    g.lineTo(0,-1.7);
+    g.lineTo(.67,-.65);
+    g.lineTo(1.55,-1.36);
+    g.bezierCurveTo(1.7,.27,.8,.84,0,.88);
+    g.bezierCurveTo(-.8,.84,-1.7,.27,-1.55,-1.36);
+    g.fill();
+    g.strokeStyle = center;
+    g.lineWidth = .18;
+    g.beginPath();
+    g.moveTo(0,.45);
+    g.quadraticCurveTo(.19,-.2,0,-.82);
+    g.stroke();
+  } else if (shape === 3) {
+    // Five pointed petals read as a star even at phone size.
+    g.beginPath();
+    for (let point=0;point<10;point++) {
+      const angle = -Math.PI/2+point*Math.PI/5;
+      const radius = point%2 ? .75 : 2.12;
+      const px = Math.cos(angle)*radius, py = Math.sin(angle)*radius;
+      if (point===0) g.moveTo(px,py); else g.lineTo(px,py);
+    }
+    g.closePath();
+    g.fill();
+  } else {
+    const count = shape===0 ? 5 : 8;
+    for (let i=0;i<count;i++) {
+      const angle = -Math.PI/2 + i*Math.PI*2/count;
+      g.beginPath();
+      g.ellipse(Math.cos(angle)*1.07,Math.sin(angle)*1.07,
+        shape===0?.75:.93,shape===0?.65:.36,angle,0,Math.PI*2);
+      g.fill();
+    }
+  }
+  if (shape !== 1) {
+    g.fillStyle = center;
+    g.beginPath();
+    g.arc(0,0,shape===2?.61:.45,0,Math.PI*2);
+    g.fill();
+  }
+  g.restore();
+}
 function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = Infinity) {
   if (!density.notes) return;
   const scatter = i => ((i * .61803398875 + .31) % 1);
@@ -3532,7 +3588,7 @@ function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = In
   const energy = Math.min(1, attacks.reduce((total, attack) => total + (1 - attack.age / .42) * .42, 0));
   const lushness = Math.min(1,(density.notes + density.voices * 2) / 38);
   const stemCount = Math.min(22, 2 + Math.ceil(lushness * 20));
-  const flowerCount = Math.min(8, Math.ceil((density.notes + density.voices) / 4));
+  const flowerCount = Math.min(6, Math.ceil((density.notes + density.voices) / 3));
   const inner = Math.min(span * .62, 174);
   const range = Math.max(0, span - 18 - inner);
   function dot(x,y,r,color) {
@@ -3559,13 +3615,11 @@ function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = In
       g.quadraticCurveTo(x + bend * .28,base - height * .54,x + bend,base - height);
       g.stroke();
       if (i < flowerCount && (side === -1 || density.notes > 2)) {
-        const petal = (3.5 + scatter(i + 33) * 1.8) * (.92 + energy * .2);
+        const size = (4.7 + scatter(i + 33) * 2.15) * (.94 + energy * .17);
+        const variant = i * 2 + Number(side > 0);
+        const color = gardenFlowerColors[variant % gardenFlowerColors.length];
         g.globalAlpha = .87 + energy * .13;
-        for (let k = 0; k < 5; k++) {
-          const angle = k * Math.PI * 2 / 5;
-          dot(x+bend+Math.cos(angle)*petal*1.55,base-height+Math.sin(angle)*petal*1.55,petal,"#edb27f");
-        }
-        dot(x+bend,base-height,petal * .48,"#fff1c6");
+        paintGardenFlower(g,x+bend,base-height,size,variant % 4,color);
       }
     }
   }
