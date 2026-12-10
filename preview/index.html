@@ -898,8 +898,6 @@ body #editor #jump #baseBeat{margin-right:6px;padding-right:9px}
 body #editor #rack #grid{grid-template-columns:var(--instrument-column) repeat(4,minmax(0,1fr))}
 body #editor #rack #grid button.cell{min-width:0;width:100%;height:auto;max-height:none;align-self:stretch;margin-block:0}
 </style><style>
-body #editor #rack #grid button.cell:has(.hit + .hit){gap:1px}
-body #editor #rack #grid button.cell:has(.hit + .hit) .hit{width:min(42%,17px);height:18px;transform:none}
 </style><style>
 #editor :is(#bank,#instrument-bank){row-gap:4px;padding:3px 0 6px}
 #editor :is(#bank,#instrument-bank)>div{gap:2px}
@@ -1377,13 +1375,6 @@ body.studio.jam-design #editor button#instrument-toggle {
   #jam-start[open], #jam-start[open]::backdrop { transition:none; }
   #jam-start[open] .start-note { animation:none; }
 }
-body.jam-design #editor #rack #grid button.cell:has(.hit + .hit) {
-  display:grid; grid-template-columns:repeat(2,minmax(0,14px)); grid-auto-rows:14px;
-  place-content:center; place-items:center; gap:2px 4px; padding:0;
-}
-body.jam-design #editor #rack #grid button.cell:has(.hit + .hit) .hit {
-  width:14px; height:14px; transform:none;
-}
 body.jam-design #result:not([hidden]) {
   display:grid; width:min(100%,780px); max-width:780px; margin:20px auto;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:32px;
@@ -1544,14 +1535,6 @@ body.studio.jam-design #editor #jump .help-body dl {
 body.studio.jam-design #editor #jump .help-body dt { font-weight:600; }
 body.studio.jam-design #editor #jump .help-body dd {
   font-weight:400; word-break:keep-all; overflow-wrap:anywhere;
-}
-body.studio.jam-design #editor #rack #grid button.cell:has(.hit + .hit) {
-  display:flex; flex-flow:row nowrap; align-items:center; justify-content:center;
-  gap:2px; padding-inline:2px;
-}
-body.studio.jam-design #editor #rack #grid button.cell:has(.hit + .hit) .hit {
-  flex:0 1 14px; min-width:0; max-width:14px; width:auto; height:14px;
-  object-fit:contain; transform:none;
 }
 </style><style>
 #jam-start[open] .entry-composition {
@@ -1943,20 +1926,27 @@ body.step-voices #editor .voice-step:hover,
 body.step-voices #editor .voice-step:focus-visible{background:#ffffff14;color:#fff}
 body.step-voices #editor .voice-step svg{display:block;width:13px;height:13px;pointer-events:none}
 body.step-voices #editor #rack #grid .row-label .voice-display{
-  display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;white-space:nowrap;
-  color:#efedf3;font-weight:650;font-size:clamp(11px,2.9vw,13px);cursor:default;
+  display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:5px;
+  min-width:0;white-space:nowrap;cursor:default;
 }
-body.step-voices #editor #rack #grid .voice-display .voice-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
-body.step-voices #editor #rack #grid .voice-display img{width:14px;height:14px;object-fit:contain;flex:none}
-body.step-voices #editor #grid .cell{touch-action:pan-y;-webkit-touch-callout:none;user-select:none}
-@media(max-width:350px){
-  body.step-voices #editor #rack #grid .row-label .voice-display{
-    display:grid;justify-items:center;align-content:center;justify-content:stretch;gap:2px;overflow:hidden;
-  }
-  body.step-voices #editor #rack #grid .voice-display .voice-name{max-width:100%}
+body.step-voices #editor #rack #grid .voice-display .voice-name{
+  display:block;min-width:0;height:auto;text-align:left;overflow:hidden;text-overflow:ellipsis;
+}
+body.step-voices #editor #rack #grid .voice-display .instrument-icon{
+  display:block;width:16px;height:16px;object-fit:contain;transform:none;
+}
+body.studio.jam-design.step-voices #editor #rack #grid button.cell{
+  display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;
+  container-type:inline-size;gap:1px;padding-inline:1px;
+  touch-action:pan-y;-webkit-touch-callout:none;user-select:none;
+}
+body.studio.jam-design.step-voices #editor #rack #grid button.cell .hit{
+  --hit-size:min(18px,calc((100cqi - 3px) / 4));
+  flex:none;width:var(--hit-size);height:var(--hit-size);max-width:none;
+  object-fit:contain;transform:none;
 }
 @media(max-width:650px){
-  body.step-voices #editor #rack #grid .row-label{grid-template-columns:34px minmax(0,1fr) 34px}
+  body.step-voices #editor #rack #grid .row-label{grid-template-columns:28px minmax(0,1fr) 28px;column-gap:2px}
   body.step-voices #editor .voice-step{min-height:44px}
 }
 </style>
