@@ -3575,7 +3575,7 @@ function paintGardenFlower(g, x, y, size, shape, [petal, center]) {
   }
   g.restore();
 }
-function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = Infinity) {
+function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = Infinity, exportLayout = false) {
   if (!density.notes) return;
   const scatter = i => ((i * .61803398875 + .31) % 1);
   const attacks = [];
@@ -3600,26 +3600,50 @@ function paintGardenAccents(g, levels, span, floor, density, clock, baseAge = In
   g.save();
   g.globalCompositeOperation = "source-over";
   g.lineCap = "round";
-  for (const side of [-1,1]) {
-    for (let i = 0; i < stemCount; i++) {
-      const x = 300 + side * (inner + range * scatter(i + side + 1));
-      const base = floor - 6 - (i % 3) * 2;
-      const height = (8 + scatter(i + 11) * 24) * (.63 + lushness * .45 + energy * .22);
-      const wind = Math.sin(clock * 6 - i * .47) * energy * (3 + lushness * 5);
-      const bend = side * (scatter(i + 21) * 10 - 2) + wind;
-      g.globalAlpha = .3 + scatter(i + 18) * .35 + energy * .12;
-      g.strokeStyle = "#47e282";
-      g.lineWidth = 1.6;
+  function bloom(x,y,variant,seed) {
+    const size = (4.7 + scatter(seed + 33) * 2.15) * (.94 + energy * .17);
+    const color = gardenFlowerColors[variant % gardenFlowerColors.length];
+    g.globalAlpha = .87 + energy * .13;
+    paintGardenFlower(g,x,y,size,variant % 4,color);
+  }
+  if (exportLayout) {
+    // Distribute the flowers along the animal's path and stay above the score.
+    const count = Math.min(12,Math.max(1,Math.ceil((density.notes+density.voices)*2/3)));
+    const spacing = Math.min(42, Math.max(0,span*1.62 / Math.max(1,count-1)));
+    for (let i=0;i<count;i++) {
+      const rootX = 300 + (i-(count-1)/2)*spacing;
+      const lift = scatter(i+14)*17 + energy*Math.sin(clock*6-i*.47)*4;
+      const tipX = rootX + (scatter(i+6)-.5)*10 + energy*Math.sin(clock*6-i*.47)*3;
+      const tipY = floor+11-lift;
+      const rootY = floor+28;
+      // Each blossom has one stem. The gaps between flowers stay open.
+      g.globalAlpha = .77;
+      g.strokeStyle = i%2 ? "#6ab78b" : "#8bd6a4";
+      g.lineWidth = 1.55;
       g.beginPath();
-      g.moveTo(x,base);
-      g.quadraticCurveTo(x + bend * .28,base - height * .54,x + bend,base - height);
+      g.moveTo(rootX,rootY);
+      g.quadraticCurveTo(rootX+(tipX-rootX)*.23,(rootY+tipY)*.5,tipX,tipY);
       g.stroke();
-      if (i < flowerCount && (side === -1 || density.notes > 2)) {
-        const size = (4.7 + scatter(i + 33) * 2.15) * (.94 + energy * .17);
-        const variant = i * 2 + Number(side > 0);
-        const color = gardenFlowerColors[variant % gardenFlowerColors.length];
-        g.globalAlpha = .87 + energy * .13;
-        paintGardenFlower(g,x+bend,base-height,size,variant % 4,color);
+      bloom(tipX,tipY,i,i);
+    }
+  } else {
+    for (const side of [-1,1]) {
+      for (let i = 0; i < stemCount; i++) {
+        const x = 300 + side * (inner + range * scatter(i + side + 1));
+        const base = floor - 6 - (i % 3) * 2;
+        const height = (8 + scatter(i + 11) * 24) * (.63 + lushness * .45 + energy * .22);
+        const wind = Math.sin(clock * 6 - i * .47) * energy * (3 + lushness * 5);
+        const bend = side * (scatter(i + 21) * 10 - 2) + wind;
+        g.globalAlpha = .3 + scatter(i + 18) * .35 + energy * .12;
+        g.strokeStyle = "#47e282";
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(x,base);
+        g.quadraticCurveTo(x + bend * .28,base - height * .54,x + bend,base - height);
+        g.stroke();
+        if (i < flowerCount && (side === -1 || density.notes > 2)) {
+          bloom(x+bend,base-height,i * 2 + Number(side > 0),i);
+        }
       }
     }
   }
@@ -4136,7 +4160,7 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
     const floor=main ? 700 : 665;
     const visibleGarden = hasBasePulse && !gardenDensity.notes ? {notes:1,voices:0} : gardenDensity;
     const gardenClock = introPlaying ? introPosition * introLength : rabbitTime;
-    paintGardenAccents(g, moving ? levels : new Map(), span, floor, visibleGarden, gardenClock, moving ? baseAge : Infinity);
+    paintGardenAccents(g, moving ? levels : new Map(), span, floor, visibleGarden, gardenClock, moving ? baseAge : Infinity, !main);
     const singleCast=true;
     const planeOn=!singleCast && running && flightPair.every(row=>row!==undefined && volumeLevels[row] && (freeze || !waitingLoops.has(row)));
     const backbeat=loops.find(row=>instruments[row].label==="Backbeat");
