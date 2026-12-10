@@ -1977,6 +1977,28 @@ body.step-voices #editor #grid .cell{touch-action:pan-y;-webkit-touch-callout:no
   }
 }
 </style>
+<style>
+body.studio.jam-design #editor #jump #animal-options:not([hidden]){gap:4px}
+@media(max-width:360px){
+  body.studio.jam-design #editor #jump #animal-options:not([hidden]){
+    left:auto;right:0;transform:none;
+  }
+}
+#animal-options .animal-picker-hint{
+  grid-column:1/-1;margin:3px 0 2px;text-align:center;color:#c7c4ce;
+  font:500 11px/1.3 system-ui;white-space:nowrap;
+}
+body.studio.jam-design #editor #jump #animal-options button[data-voice]{position:relative}
+body.studio.jam-design #editor #jump #animal-options button[aria-pressed=true]{
+  border-color:#efeee8;background:#303037;
+}
+#animal-options button[aria-pressed=true]:not([data-voice="none"])::after{
+  content:"✓";position:absolute;right:3px;top:1px;color:#90eac5;font:700 10px/1 system-ui;
+}
+body.studio.jam-design #editor #jump .animal-toggle-icon[data-count]{
+  color:#a9f0d3;font:700 11px/1 system-ui;background:#234035;border-radius:50%;
+}
+</style>
 </head>
 <body class="studio jam-design step-voices"><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2105,12 +2127,13 @@ entryTimer = setTimeout(dismissEntry, reducedEntryMotion.matches ? 600 : Math.ma
     </aside>
   </div>
   <div class="rhythm-editor" role="region" aria-label="리듬 편집"><div class="channel-head"><div class="tempo-tools"><label><output id="speed">140 BPM</output><input id="tempo" aria-label="템포 BPM" type="range" value="140" min="60" max="200"></label></div><div class="beat-led" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
-<div id="jump"><button id="baseBeat" role="switch" aria-checked="true" aria-label="기본 비트">기본 비트 <span class="switch-track" aria-hidden="true"></span><span class="switch-state" aria-hidden="true">ON</span></button><div id="animals"><button id="animal-toggle" type="button" aria-expanded="false" aria-controls="animal-options" aria-label="캐릭터 선택 · 토끼"><span class="animal-toggle-icon" aria-hidden="true"></span><span>캐릭터</span></button><div id="animal-options" role="group" aria-label="캐릭터 선택" hidden></div></div><button id="clear" disabled>전체 초기화</button><details class="jam-help"><summary><span aria-hidden="true">?</span>도움말</summary><div class="help-body"><dl>
+<div id="jump"><button id="baseBeat" role="switch" aria-checked="true" aria-label="기본 비트">기본 비트 <span class="switch-track" aria-hidden="true"></span><span class="switch-state" aria-hidden="true">ON</span></button><div id="animals"><button id="animal-toggle" type="button" aria-expanded="false" aria-controls="animal-options" aria-label="캐릭터 선택 · 토끼"><span class="animal-toggle-icon" aria-hidden="true"></span><span>캐릭터</span></button><div id="animal-options" role="group" aria-label="캐릭터 복수 선택" aria-describedby="animal-picker-hint" hidden><p class="animal-picker-hint" id="animal-picker-hint">복수 선택 · 다시 눌러 해제</p></div></div><button id="clear" disabled>전체 초기화</button><details class="jam-help"><summary><span aria-hidden="true">?</span>도움말</summary><div class="help-body"><dl>
 <dt>음 넣기</dt><dd>칸을 누르는 순간 타격 · 다음 루프의 같은 박에서 반복</dd>
 <dt>타격 추가</dt><dd>같은 칸을 누를 때마다 1타 추가 · 한 박 최대 4타</dd>
 <dt>칸 비우기</dt><dd>길게 누르기 또는 다섯 번째 탭</dd>
 <dt>악기 교체</dt><dd>이름 왼쪽 ↓는 이전 악기, 오른쪽 ↑는 다음 악기 · 기존 리듬 유지</dd>
 <dt>루프·멜로디</dt><dd>이름을 눌러 켜기·끄기 · 멜로디는 한 번에 하나 선택</dd>
+<dt>캐릭터</dt><dd>여러 개 선택 · 다시 누르면 해당 캐릭터만 해제</dd>
 <dt class="keyboard-only">키보드</dt><dd class="keyboard-only">A·S·D·F로 1~4박 입력<br>↑·↓로 연주할 악기 선택<br>Space로 재생·일시정지<br>Delete로 선택한 칸 비우기</dd>
 </dl></div></details></div>
 
@@ -3891,7 +3914,8 @@ function cueInputBloom(row, beat) {
   const cues = (wavePanel.inputBlooms || []).filter(cue => now-cue.time<5400);
   wavePanel.inputBlooms = [...cues,{row,at:beat,time:now,color:rowColor(row)}].slice(-18);
 }
-let chosenAnimal="Scratch",animalStart=performance.now(),animalPhase=0,animalBpm=Number(tempo.value);
+const selectedAnimals=new Set(["Scratch"]);
+let animalStart=performance.now(),animalPhase=0,animalBpm=Number(tempo.value);
 function animalRate(bpm){
   const fast=Math.max(0,Math.min(1,(bpm-140)/60));
   return bpm/60*(1+.75*fast*fast);
@@ -3902,20 +3926,42 @@ function animalMotionAt(now){
 const animalToggle=document.querySelector("#animal-toggle"), animalOptions=document.querySelector("#animal-options");
 const animalToggleIcon=animalToggle.querySelector(".animal-toggle-icon");
 function closeAnimals(){animalOptions.hidden=true;animalToggle.setAttribute("aria-expanded","false")}
-function chooseAnimal(label){
-  chosenAnimal=label;animalStart=performance.now();animalPhase=0;
-  for(const b of animalOptions.children){
-    const picked=b.dataset.voice===label;
-    b.setAttribute("aria-pressed",String(picked));
-    if(picked){
-      animalToggleIcon.replaceChildren();
-      const c=b.querySelector("canvas");
-      if(c){const copy=c.cloneNode();copy.getContext("2d").drawImage(c,0,0);animalToggleIcon.append(copy)}
-      else animalToggleIcon.textContent="⊘";
-      animalToggle.setAttribute("aria-label","캐릭터 선택 · "+b.title);
-    }
+function renderAnimalSelection(){
+  let onlySelected;
+  for(const button of animalOptions.querySelectorAll("button[data-voice]")){
+    const key=button.dataset.voice;
+    const picked=key==="none"?selectedAnimals.size===0:selectedAnimals.has(key);
+    button.setAttribute("aria-pressed",String(picked));
+    if(picked)onlySelected=button;
   }
-  closeAnimals();
+  animalToggleIcon.replaceChildren();
+  delete animalToggleIcon.dataset.count;
+  if(selectedAnimals.size>1){
+    animalToggleIcon.dataset.count="";
+    animalToggleIcon.textContent=String(selectedAnimals.size);
+    animalToggle.setAttribute("aria-label",`캐릭터 선택 · ${selectedAnimals.size}개 선택`);
+    return;
+  }
+  const canvas=onlySelected?.querySelector("canvas");
+  if(canvas){
+    const preview=canvas.cloneNode();
+    preview.getContext("2d").drawImage(canvas,0,0);
+    animalToggleIcon.append(preview);
+  }else if(!selectedAnimals.size)animalToggleIcon.textContent="⊘";
+  animalToggle.setAttribute("aria-label","캐릭터 선택 · "+(onlySelected?.title??(selectedAnimals.size?"토끼":"없음")));
+}
+function setAnimals(labels){
+  selectedAnimals.clear();
+  labels.filter(label=>illustratedAnimals.has(label)).forEach(label=>selectedAnimals.add(label));
+  animalStart=performance.now();
+  animalPhase=0;
+  renderAnimalSelection();
+}
+function toggleAnimal(label){
+  if(label==="none")selectedAnimals.clear();
+  else if(selectedAnimals.has(label))selectedAnimals.delete(label);
+  else selectedAnimals.add(label);
+  renderAnimalSelection();
 }
 animalToggle.onclick=()=>{animalOptions.hidden=!animalOptions.hidden;animalToggle.setAttribute("aria-expanded",String(!animalOptions.hidden))};
 document.addEventListener("click",e=>{if(!e.target.closest("#animals"))closeAnimals()});
@@ -4103,7 +4149,7 @@ transport.addEventListener("click", () => {
 });
 clear.addEventListener("click", () => {
   clearInstrumentUndo();
-  chooseAnimal("Scratch");stop();wavePanel.inputBlooms=[];waitingLoops.clear();setBasic(true);
+  setAnimals(["Scratch"]);closeAnimals();stop();wavePanel.inputBlooms=[];waitingLoops.clear();setBasic(true);
   tapStarts.clear();tapPatterns.clear();hits.forEach(row => row.fill(0));
   volumeLevels.fill(50);tempo.value=tempo.defaultValue;tempo.oninput();
   muted.clear();resetVisibleRows(initialBand);
@@ -4134,7 +4180,7 @@ function encodeJam(rows) {
 }
 function updateTitle(){
   const url=new URL(location.href);
-  url.hash="jam="+encodeJam(hits)+"&"+new URLSearchParams({base:basic?"1":"0",timing:JSON.stringify([...visibleRows].map(i=>hits[i].map((_,b)=>tapPatterns.get(i+":"+b)??null))),mute:[...visibleRows].map(i=>muted.get(i)??"").join(",")});
+  url.hash="jam="+encodeJam(hits)+"&"+new URLSearchParams({base:basic?"1":"0",cast:[...selectedAnimals].join(","),timing:JSON.stringify([...visibleRows].map(i=>hits[i].map((_,b)=>tapPatterns.get(i+":"+b)??null))),mute:[...visibleRows].map(i=>muted.get(i)??"").join(",")});
   shareUrl.value=url.href;
   shareNote.textContent="";
 }
@@ -4413,9 +4459,9 @@ async function buildAnimalPicker(){
       const art=key==="dog" && dogSilhouette ? dogSilhouette : img;
       g.drawImage(art,x,art===dogSilhouette?0:y,w,h,(40-w*scale)/2,(40-h*scale)/2,w*scale,h*scale);b.append(c);
     }else b.textContent="⊘";
-    b.onclick=()=>{chooseAnimal(key);animalToggle.focus()};animalOptions.append(b);
+    b.onclick=()=>toggleAnimal(key);animalOptions.append(b);
   }
-  chooseAnimal(chosenAnimal);
+  renderAnimalSelection();
 }
 buildAnimalPicker();
 function drawHorse(g,span,seconds,moving,baseline){
@@ -5233,11 +5279,12 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
     const pandaOn=!singleCast && running && backbeat!==undefined && volumeLevels[backbeat] && (freeze || !waitingLoops.has(backbeat)) && bassRows.some(row=>hits[row].includes(3));
     const bounce=loops.find(row=>instruments[row].label==="Bounce");
     const penguinOn=!singleCast && running && bounce!==undefined && volumeLevels[bounce] && (freeze || !waitingLoops.has(bounce)) && rows.some(row=>instruments[row].label==="Drums" && volumeLevels[row] && hits[row].includes(2));
-    const animal=illustratedAnimals.has(chosenAnimal)?{label:chosenAnimal}:instruments.find(v=>v.phrase && v.label===chosenAnimal);
-    const actors=animal?[[animal,0]]:[];
-    const animalTime=freeze ? .4 : moving ? Math.max(0,(performance.now()-animalStart)/1000) : 0;
-    if(animal)motionByVoice.set(animal,freeze ? animalTime*animalRate(Number(tempo.value))
-      : introPlaying && moving ? introPosition : moving ? animalMotionAt(performance.now()) : 0);
+    const actors=[...selectedAnimals].map(label=>[{label},0]);
+    const now=performance.now();
+    const animalTime=freeze ? .4 : moving ? Math.max(0,(now-animalStart)/1000) : 0;
+    const motion=freeze ? animalTime*animalRate(Number(tempo.value))
+      : introPlaying && moving ? introPosition : moving ? animalMotionAt(now) : 0;
+    for(const [actor] of actors)motionByVoice.set(actor,motion);
     const total=actors.length+Number(!!pandaOn)+Number(!!penguinOn)+Number(!!planeOn);
     const cols=Math.min(total,Math.max(2,Math.ceil(Math.sqrt(total*span/225))));
     let slot=0;
@@ -5497,6 +5544,8 @@ async function shareCard() {
 function openHash() {
   const rows = decodeJam(location.hash);
   if (!rows) return;
+  const cast=new URLSearchParams(location.hash.slice(1)).get("cast");
+  setAnimals(cast===null?["Scratch"]:cast.split(","));
   clearInstrumentUndo();
   waitingLoops.clear();setBasic(new URLSearchParams(location.hash.slice(1)).get("base")!=="0");tempo.value=rows.bpm; tempo.oninput();
   tapStarts.clear();tapPatterns.clear();hits.forEach(row=>row.fill(0));
