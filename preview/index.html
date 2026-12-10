@@ -2814,13 +2814,24 @@ const voiceIdentities = {"Drums": ["drum", "#FF526D"], "Keys": ["piano", "#45CCF
 function sourceColor(voice) {
   return voice.phrase ? voice.color : voiceIdentities[voice.label]?.[1] ?? voice.color;
 }
+const originalVoiceSymbols = new Map(Object.entries({
+  Drums: "0-1",
+  Keys: "1-1",
+  Bass: "2-2",
+  "Acoustic Guitar": "3-2",
+  "Clean Guitar": "4-1",
+  "Drive Guitar": "5-3"
+}).map(([label, id]) => [label, window.JAM_ICONS.find(icon => icon.id === id)]));
+
 function voicePictogram(voice) {
-  const identity = voiceIdentities[voice.label];
-  if (!identity) return null;
-  const [icon, color] = identity;
+  const original = originalVoiceSymbols.get(voice.label);
+  const [pictogram = "music"] = voiceIdentities[voice.label] ?? [];
+  const color = sourceColor(voice);
+  const svg = original ? original.svg.replaceAll(original.color, color)
+    : rowPictograms[pictogram].replaceAll("currentColor", color);
   const image = document.createElement("img");
   image.className = "instrument-icon";
-  image.src = "data:image/svg+xml," + encodeURIComponent(rowPictograms[icon].replaceAll("currentColor", color));
+  image.src = "data:image/svg+xml," + encodeURIComponent(svg);
   image.alt = "";
   return image;
 }
